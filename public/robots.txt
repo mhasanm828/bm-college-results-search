@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://result.bmcollege.site/sitemap.xml
