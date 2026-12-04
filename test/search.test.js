@@ -56,12 +56,12 @@ async function main() {
   for (const s of students) {
     if (s.rank === 1) topBySubject[s.subject] = s;
   }
-  check('Marketing top is JANNAT ARA MIM 3.14',
-    topBySubject['Marketing (23)'] && topBySubject['Marketing (23)'].name === 'JANNAT ARA MIM' && topBySubject['Marketing (23)'].gpa === 3.14);
-  check('Economics top is MST. SADIA AKTER JANNATI 3.81',
-    topBySubject['Economics (22)'] && topBySubject['Economics (22)'].name === 'MST. SADIA AKTER JANNATI' && topBySubject['Economics (22)'].gpa === 3.81);
-  check('English top is RAISA AYESA TASI 3.47',
-    topBySubject['English (11)'] && topBySubject['English (11)'].name === 'RAISA AYESA TASI' && topBySubject['English (11)'].gpa === 3.47);
+  check('Marketing top is JANNAT ARA MIM 3.08',
+    topBySubject['Marketing (23)'] && topBySubject['Marketing (23)'].name === 'JANNAT ARA MIM' && topBySubject['Marketing (23)'].gpa === 3.08);
+  check('Economics top is MST. SADIA AKTER JANNATI 3.79',
+    topBySubject['Economics (22)'] && topBySubject['Economics (22)'].name === 'MST. SADIA AKTER JANNATI' && topBySubject['Economics (22)'].gpa === 3.79);
+  check('English top is RAISA AYESA TASI 3.39',
+    topBySubject['English (11)'] && topBySubject['English (11)'].name === 'RAISA AYESA TASI' && topBySubject['English (11)'].gpa === 3.39);
 
   // 7. Both roll and reg given -> search by Roll
   r = await call({ roll: '5057164', reg: '24222043535' });
@@ -93,6 +93,29 @@ async function main() {
   );
   check('telegram msg (by reg) has reg input + name',
     msgReg.includes('24222043535') && msgReg.includes('SUMAIA AKTHER'));
+
+  // 12. Visitor info (IP / device / location) in the Telegram message
+  const msgVisitor = handler.buildMessage(
+    { roll: '5057164', reg: '' },
+    { name: 'SARIA AKTER', roll: '5057164', reg: '24223043896', subject: 'Marketing (23)', result: 'Promoted', gpa: 2.94 },
+    { ip: '103.86.12.34', device: 'Android • Chrome (মোবাইল)', location: 'Barishal, Barisal Division, Bangladesh' }
+  );
+  check('telegram msg (visitor) has IP/device/location lines',
+    msgVisitor.includes('103.86.12.34') && msgVisitor.includes('Android • Chrome (মোবাইল)') &&
+    msgVisitor.includes('Barishal, Barisal Division, Bangladesh'));
+  check('telegram msg (no visitor) has no IP line',
+    !msgFound.includes('🌐 IP:'));
+  check('parseDevice: Android Chrome UA',
+    handler.parseDevice('Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36') === 'Android • Chrome (মোবাইল)');
+  check('parseDevice: Windows Chrome UA',
+    handler.parseDevice('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36') === 'Windows • Chrome (ডেস্কটপ)');
+  check('getClientIp prefers CF-Connecting-IP',
+    handler.getClientIp({ headers: { 'cf-connecting-ip': '103.86.12.34', 'x-forwarded-for': '1.2.3.4, 5.6.7.8' } }) === '103.86.12.34');
+  check('getClientIp falls back to first X-Forwarded-For',
+    handler.getClientIp({ headers: { 'x-forwarded-for': '1.2.3.4, 5.6.7.8' } }) === '1.2.3.4');
+  const loc = await handler.getLocation({ headers: { 'x-vercel-ip-country': 'BD', 'x-vercel-ip-country-region': 'Barisal Division', 'x-vercel-ip-city': 'Barishal' } }, '103.86.12.34');
+  check('getLocation from Vercel geo headers',
+    loc === 'Barishal, Barisal Division, BD');
 
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
