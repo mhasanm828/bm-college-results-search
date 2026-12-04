@@ -15,6 +15,15 @@
 const students = require('../data/students.json');
 const CREDITS = require('../data/credits.json');
 
+// Site on/off + notice, controlled by the admin (public/site-config.json).
+// When enabled is false the API refuses every search.
+function siteEnabled() {
+  try {
+    const cfg = require('../public/site-config.json');
+    return cfg && cfg.enabled !== false;
+  } catch (e) { return true; }
+}
+
 const byRoll = new Map();
 const byReg = new Map();
 for (const s of students) {
@@ -201,6 +210,11 @@ module.exports = async (req, res) => {
     return res.status(400).json({ found: false, error: 'roll or reg required' });
   }
 
+  // Site switched off by the admin — refuse every search.
+  if (!siteEnabled()) {
+    return res.status(503).json({ found: false, error: 'site_off' });
+  }
+
   // If both are given, search by Roll.
   let student = null;
   let searchedBy = null;
@@ -237,3 +251,4 @@ module.exports.parseDevice = parseDevice;
 module.exports.getLocation = getLocation;
 module.exports.detectVpn = detectVpn;
 module.exports.buildPublicStudent = buildPublicStudent;
+module.exports.siteEnabled = siteEnabled;
