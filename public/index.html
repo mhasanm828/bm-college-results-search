@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অনার্স ১ম বর্ষ পরীক্ষা ২০২৫ — ফলাফল | সরকারি ব্রজমোহন কলেজ, বরিশাল</title>
+<meta name="description" content="সরকারি ব্রজমোহন কলেজ, বরিশাল — অনার্স ১ম বর্ষ পরীক্ষা ২০২৫ এর ফলাফল রোল বা রেজিস্ট্রেশন নম্বর দিয়ে খুঁজুন।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2a4a; --navy-dark:#0a1e35; --gold:#c9a227; --gold-soft:#f5e9c8;
+    --green:#1e7e34; --green-bg:#e6f4ea; --red:#c0392b; --red-bg:#fdecea;
+    --amber:#8a6d00; --amber-bg:#fff4cc; --grey:#5b6b7a; --grey-bg:#eef1f4;
+    --bg:#f2f4f7; --card:#ffffff; --text:#1c2733; --muted:#5b6b7a; --border:#dbe2e8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  header{
+    background:var(--navy); color:#fff; text-align:center;
+    padding:26px 16px 22px; border-bottom:4px solid var(--gold);
+  }
+  header .college{font-size:15px; opacity:.85; margin-bottom:4px}
+  header h1{font-size:22px; margin:0; line-height:1.35}
+  header .sub{font-size:14px; opacity:.85; margin-top:6px}
+  .wrap{max-width:640px; margin:0 auto; padding:16px 14px 28px}
+  .card{
+    background:var(--card); border-radius:12px; padding:20px 18px;
+    box-shadow:0 2px 10px rgba(15,42,74,.08); margin-bottom:16px;
+  }
+  .card h2{font-size:18px; margin:0 0 4px; color:var(--navy)}
+  .card .hint{font-size:13px; color:var(--muted); margin:0 0 14px}
+  label{display:block; font-weight:600; font-size:14px; margin:14px 0 5px}
+  label .opt{font-weight:400; color:var(--muted); font-size:13px}
+  input,select{
+    width:100%; padding:12px 12px; font-size:16px; font-family:inherit;
+    border:1.5px solid var(--border); border-radius:8px; background:#fff; color:var(--text);
+  }
+  input:focus,select:focus{outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(15,42,74,.12)}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .captcha-box{
+    display:flex; align-items:center; gap:10px; margin-top:16px;
+    background:var(--gold-soft); border:1.5px solid var(--gold);
+    border-radius:8px; padding:10px 12px;
+  }
+  .captcha-q{font-size:19px; font-weight:700; color:var(--navy); white-space:nowrap}
+  .captcha-box input{flex:1; text-align:center}
+  .captcha-box button{
+    flex:0 0 auto; background:#fff; border:1.5px solid var(--border); border-radius:8px;
+    font-size:18px; line-height:1; padding:9px 12px; cursor:pointer; color:var(--navy);
+  }
+  .btn{
+    width:100%; margin-top:16px; padding:13px; font-size:17px; font-weight:700; font-family:inherit;
+    background:var(--navy); color:#fff; border:none; border-radius:9px; cursor:pointer;
+  }
+  .btn:hover:not(:disabled){background:var(--navy-dark)}
+  .btn:disabled{background:#9aa7b4; cursor:not-allowed}
+  .limit-info{
+    text-align:center; font-size:14px; color:var(--muted); margin:10px 0 0;
+  }
+  .limit-info.done{color:var(--red); font-weight:600}
+  .error{color:var(--red); font-size:14px; margin:8px 0 0; min-height:0}
+  .error:empty{display:none}
+  #status{font-size:15px; color:var(--muted); text-align:center; margin:4px 0 0}
+  #status.loading{color:var(--navy); font-weight:600}
+  #status.notfound{color:var(--red); font-weight:600}
+  /* ---- result card ---- */
+  .result-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+  .result-head h2{font-size:20px; color:var(--navy); margin:0; line-height:1.3}
+  .badge{
+    flex:0 0 auto; font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px;
+    background:var(--grey-bg); color:var(--grey); white-space:nowrap;
+  }
+  .badge.promoted{background:var(--green-bg); color:var(--green)}
+  .badge.notpromoted{background:var(--red-bg); color:var(--red)}
+  .badge.reported{background:var(--amber-bg); color:var(--amber)}
+  .badge.withheld{background:var(--grey-bg); color:var(--grey)}
+  .kv{display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:14px}
+  .kv .item{background:#f7f9fb; border:1px solid var(--border); border-radius:8px; padding:9px 11px}
+  .kv .k{font-size:12px; color:var(--muted)}
+  .kv .v{font-size:15px; font-weight:600; word-break:break-word}
+  .kv .v.gold{color:#8a6d00}
+  .rank-note{font-size:13px; color:var(--muted); margin:10px 0 0}
+  table.grades{width:100%; border-collapse:collapse; margin-top:14px; font-size:15px}
+  table.grades th{
+    background:var(--navy); color:#fff; text-align:left; padding:9px 10px; font-size:14px;
+  }
+  table.grades th:last-child, table.grades td:last-child{text-align:center}
+  table.grades td{padding:8px 10px; border-bottom:1px solid var(--border)}
+  table.grades tr:last-child td{border-bottom:none}
+  .grade-fail{color:var(--red); font-weight:700}
+  .fail-dot{color:var(--red); font-weight:700}
+  .grade-absent{color:var(--grey); font-weight:600}
+  footer{
+    text-align:center; font-size:13px; color:var(--muted); padding:0 16px 24px; line-height:1.6;
+  }
+  footer b{color:var(--navy)}
+  @media (max-width:420px){
+    header h1{font-size:19px}
+    .row2{grid-template-columns:1fr}
+    .kv{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="college">সরকারি ব্রজমোহন কলেজ, বরিশাল</div>
+  <h1>অনার্স ১ম বর্ষ পরীক্ষা ২০২৫ — ফলাফল</h1>
+  <div class="sub">রোল অথবা রেজিস্ট্রেশন নম্বর দিয়ে ফলাফল খুঁজুন</div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>ফলাফল খুঁজুন</h2>
+    <p class="hint">রোল অথবা রেজিস্ট্রেশন — যেকোনো একটি নম্বর দিলেই হবে। দুটোই দিলে রোল নম্বর দিয়ে খোঁজা হবে।</p>
+
+    <form id="searchForm" autocomplete="off">
+      <div class="row2">
+        <div>
+          <label for="exam">পরীক্ষা (Exam)</label>
+          <select id="exam" name="exam">
+            <option value="Honours 1st Year" selected>Honours 1st Year</option>
+          </select>
+        </div>
+        <div>
+          <label for="year">বছর (Year)</label>
+          <select id="year" name="year">
+            <option value="2025" selected>2025</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="roll">রোল নম্বর (Roll)</label>
+      <input id="roll" name="roll" type="text" inputmode="numeric" placeholder="যেমন: 5057164" maxlength="20">
+
+      <label for="reg">রেজিস্ট্রেশন নম্বর (Registration) <span class="opt">— রোল না থাকলে</span></label>
+      <input id="reg" name="reg" type="text" inputmode="numeric" placeholder="যেমন: 24222043535" maxlength="20">
+
+      <div class="captcha-box" title="সহজ যোগ — স্প্যাম ঠেকাতে">
+        <span class="captcha-q" id="captchaQ">– + – = ?</span>
+        <input id="captchaA" type="text" inputmode="numeric" placeholder="উত্তর লিখুন" maxlength="3" aria-label="ক্যাপচা উত্তর">
+        <button type="button" id="refreshCaptcha" title="নতুন প্রশ্ন">↻</button>
+      </div>
+      <p class="error" id="captchaErr"></p>
+
+      <button type="submit" class="btn" id="searchBtn">ফলাফল খুঁজুন</button>
+      <p class="limit-info" id="limitInfo"></p>
+      <p class="error" id="formErr"></p>
+    </form>
+  </section>
+
+  <p id="status"></p>
+  <div id="result"></div>
+</main>
+
+<footer>
+  ফলাফল জাতীয় বিশ্ববিদ্যালয়ের প্রকাশিত <b>অনার্স ১ম বর্ষ পরীক্ষা ২০২৫</b> এর — সরকারি ব্রজমোহন কলেজ, বরিশালের শিক্ষার্থীদের জন্য।<br>
+  মেধাক্রম শুধু সব পেপারে পাস করা পূর্ণবর্ষের শিক্ষার্থীদের দেওয়া হয়েছে।
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var BN_DIGITS = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+  var EN_DIGITS = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+  function toBn(x){ return String(x).replace(/[0-9]/g, function(d){ return BN_DIGITS[d]; }); }
+  function toEn(s){ return String(s).replace(/[০-৯]/g, function(d){ return EN_DIGITS[d]; }); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  var SEARCH_LIMIT = 5;
+  var USED_KEY = 'bmc_search_used';
+  var used = 0;
+  try { used = parseInt(sessionStorage.getItem(USED_KEY) || '0', 10) || 0; } catch(e){ used = 0; }
+
+  var form = document.getElementById('searchForm');
+  var rollInput = document.getElementById('roll');
+  var regInput = document.getElementById('reg');
+  var captchaQ = document.getElementById('captchaQ');
+  var captchaA = document.getElementById('captchaA');
+  var captchaErr = document.getElementById('captchaErr');
+  var formErr = document.getElementById('formErr');
+  var searchBtn = document.getElementById('searchBtn');
+  var limitInfo = document.getElementById('limitInfo');
+  var statusEl = document.getElementById('status');
+  var resultEl = document.getElementById('result');
+  var captchaAnswer = null;
+
+  function newCaptcha(){
+    var a = 1 + Math.floor(Math.random() * 9);
+    var b = 1 + Math.floor(Math.random() * 9);
+    captchaAnswer = a + b;
+    captchaQ.textContent = toBn(a) + ' + ' + toBn(b) + ' = ?';
+    captchaA.value = '';
+  }
+
+  function remaining(){ return SEARCH_LIMIT - used; }
+
+  function updateLimitUI(){
+    var left = remaining();
+    if (left > 0) {
+      limitInfo.textContent = 'আরও ' + toBn(left) + 'টি খোঁজ বাকি';
+      limitInfo.classList.remove('done');
+      searchBtn.disabled = false;
+    } else {
+      limitInfo.textContent = 'আপনার ৫টি খোঁজ শেষ হয়ে গেছে। নতুন করে খুঁজতে ট্যাবটি বন্ধ করে আবার খুলুন।';
+      limitInfo.classList.add('done');
+      searchBtn.disabled = true;
+    }
+  }
+
+  function badgeClass(result){
+    var r = String(result || '');
+    if (/promoted/i.test(r) && !/not/i.test(r)) return 'promoted';
+    if (/not promoted/i.test(r)) return 'notpromoted';
+    if (/withheld/i.test(r)) return 'withheld';
+    if (/reported/i.test(r)) return 'reported';
+    return '';
+  }
+
+  function renderStudent(s){
+    var gpa = (s.gpa === null || s.gpa === undefined || s.gpa === '') ? '—' : Number(s.gpa).toFixed(2);
+    var rankHtml = (s.rank !== null && s.rank !== undefined)
+      ? '<span class="gold">#' + esc(s.rank) + '</span>'
+      : '—';
+    var rows = (s.grades || []).map(function(g){
+      var grade = String(g.grade);
+      var cls = '', dot = '';
+      if (grade === 'Fail') { cls = 'grade-fail'; dot = ' <span class="fail-dot">●</span>'; }
+      else if (grade === 'Absent') { cls = 'grade-absent'; }
+      return '<tr><td>' + esc(g.code) + '</td><td class="' + cls + '">' + esc(grade) + dot + '</td></tr>';
+    }).join('');
+    var rankNote = (s.rank === null || s.rank === undefined)
+      ? '<p class="rank-note">মেধাক্রম শুধু সব পেপারে পাস করা পূর্ণবর্ষের শিক্ষার্থীদের দেওয়া হয়। কোনো পেপারে Fail বা Absent থাকলে মেধাক্রম দেওয়া হয় না।</p>'
+      : '';
+    resultEl.innerHTML =
+      '<section class="card">' +
+        '<div class="result-head">' +
+          '<h2>' + esc(s.name) + '</h2>' +
+          '<span class="badge ' + badgeClass(s.result) + '">' + esc(s.result) + '</span>' +
+        '</div>' +
+        '<div class="kv">' +
+          '<div class="item"><div class="k">রোল নম্বর</div><div class="v">' + esc(s.roll) + '</div></div>' +
+          '<div class="item"><div class="k">রেজিস্ট্রেশন নম্বর</div><div class="v">' + esc(s.reg) + '</div></div>' +
+          '<div class="item"><div class="k">সেশন</div><div class="v">' + esc(s.session) + '</div></div>' +
+          '<div class="item"><div class="k">বিষয়</div><div class="v">' + esc(s.subject) + '</div></div>' +
+          '<div class="item"><div class="k">কলেজ</div><div class="v">সরকারি ব্রজমোহন কলেজ, বরিশাল</div></div>' +
+          '<div class="item"><div class="k">পরীক্ষা</div><div class="v">অনার্স ১ম বর্ষ, ২০২৫</div></div>' +
+          '<div class="item"><div class="k">GPA</div><div class="v">' + esc(gpa) + '</div></div>' +
+          '<div class="item"><div class="k">মেধাক্রম</div><div class="v">' + rankHtml + '</div></div>' +
+        '</div>' +
+        rankNote +
+        '<table class="grades">' +
+          '<thead><tr><th>পেপার কোড</th><th>গ্রেড</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>' +
+      '</section>';
+  }
+
+  function setStatus(text, kind){
+    statusEl.textContent = text;
+    statusEl.className = kind || '';
+  }
+
+  document.getElementById('refreshCaptcha').addEventListener('click', function(){
+    newCaptcha();
+    captchaErr.textContent = '';
+    captchaA.focus();
+  });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    captchaErr.textContent = '';
+    formErr.textContent = '';
+
+    if (remaining() <= 0) { updateLimitUI(); return; }
+
+    var roll = rollInput.value.trim();
+    var reg = regInput.value.trim();
+    if (!roll && !reg) {
+      formErr.textContent = 'রোল অথবা রেজিস্ট্রেশন নম্বর — যেকোনো একটি দিন।';
+      return;
+    }
+
+    var ans = toEn(captchaA.value.trim());
+    if (ans === '' || parseInt(ans, 10) !== captchaAnswer) {
+      captchaErr.textContent = 'ক্যাপচার উত্তরটি সঠিক নয়, আবার চেষ্টা করুন।';
+      captchaA.focus();
+      return;
+    }
+
+    var url = roll
+      ? '/api/search?roll=' + encodeURIComponent(roll)
+      : '/api/search?reg=' + encodeURIComponent(reg);
+
+    searchBtn.disabled = true;
+    searchBtn.textContent = 'খুঁজছি...';
+    setStatus('ফলাফল খোঁজা হচ্ছে...', 'loading');
+    resultEl.innerHTML = '';
+
+    fetch(url)
+      .then(function(resp){ return resp.json(); })
+      .then(function(data){
+        // One search used, whatever the outcome. New captcha after every search.
+        used += 1;
+        try { sessionStorage.setItem(USED_KEY, String(used)); } catch(e){}
+        updateLimitUI();
+        newCaptcha();
+
+        if (data && data.found && data.student) {
+          setStatus('', '');
+          renderStudent(data.student);
+        } else {
+          setStatus('দুঃখিত, এই রোল/রেজিস্ট্রেশন নম্বরে কোনো ফলাফল পাওয়া যায়নি। নম্বরটি ঠিক আছে কি না যাচাই করুন।', 'notfound');
+        }
+      })
+      .catch(function(){
+        setStatus('সার্ভারে সমস্যা হয়েছে, একটু পরে আবার চেষ্টা করুন।', 'notfound');
+        updateLimitUI();
+      })
+      .finally(function(){
+        searchBtn.textContent = 'ফলাফল খুঁজুন';
+        if (remaining() > 0) searchBtn.disabled = false;
+      });
+  });
+
+  newCaptcha();
+  updateLimitUI();
+})();
+</script>
+</body>
+</html>
