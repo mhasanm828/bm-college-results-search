@@ -37,7 +37,19 @@ async function main() {
   check('reg 24222043535 found', r.body && r.body.found === true);
   check('reg 24222043535 name is SUMAIA AKTHER', r.body && r.body.student && r.body.student.name === 'SUMAIA AKTHER');
   check('reg 24222043535 subject is Economics (22)', r.body && r.body.student && r.body.student.subject === 'Economics (22)');
-  check('reg 24222043535 roll is 5056607', r.body && r.body.student && r.body.student.roll === '5056607');
+  check('reg search returns the reg', r.body && r.body.student && r.body.student.reg === '24222043535');
+  check('reg search hides the roll (privacy)', r.body && r.body.student && r.body.student.roll === undefined);
+  check('reg search reports searchedBy=reg', r.body && r.body.searchedBy === 'reg');
+
+  // 2b. Roll search hides the reg, keeps the roll, and grades carry credit
+  r = await call({ roll: '5057164' });
+  check('roll search returns the roll', r.body && r.body.student && r.body.student.roll === '5057164');
+  check('roll search hides the reg (privacy)', r.body && r.body.student && r.body.student.reg === undefined);
+  check('roll search reports searchedBy=roll', r.body && r.body.searchedBy === 'roll');
+  check('grades carry credit (8216651 ICT = 3)',
+    r.body && r.body.student && r.body.student.grades &&
+    r.body.student.grades.some((g) => g.code === '8216651' && g.credit === 3));
+  check('vpn flag is false without a public IP', r.body && r.body.vpn === false);
 
   // 3. Nonsense roll -> found:false
   r = await call({ roll: '9999999' });
@@ -116,6 +128,24 @@ async function main() {
   const loc = await handler.getLocation({ headers: { 'x-vercel-ip-country': 'BD', 'x-vercel-ip-country-region': 'Barisal Division', 'x-vercel-ip-city': 'Barishal' } }, '103.86.12.34');
   check('getLocation from Vercel geo headers',
     loc === 'Barishal, Barisal Division, BD');
+
+  // 13. Privacy: buildPublicStudent strips the unsearched identifier and
+  // enriches grades with credit, without mutating the original record
+  const full = { roll: '5057164', reg: '24223043896', name: 'SARIA AKTER', grades: [{ code: '8216651', grade: 'A-' }, { code: '8212351', grade: 'B+' }] };
+  const pubRoll = handler.buildPublicStudent(full, 'roll');
+  check('buildPublicStudent (roll) keeps roll, drops reg',
+    pubRoll.roll === '5057164' && pubRoll.reg === undefined);
+  check('buildPublicStudent adds credit to grades',
+    pubRoll.grades[0].credit === 3 && pubRoll.grades[1].credit === 4);
+  const pubReg = handler.buildPublicStudent(full, 'reg');
+  check('buildPublicStudent (reg) keeps reg, drops roll',
+    pubReg.reg === '24223043896' && pubReg.roll === undefined);
+  check('buildPublicStudent does not mutate the original',
+    full.reg === '24223043896' && full.roll === '5057164' && full.grades[0].credit === undefined);
+  check('detectVpn is false for a private IP (no network call)',
+    (await handler.detectVpn('192.168.1.5')) === false);
+  check('detectVpn is false with no IP',
+    (await handler.detectVpn('')) === false);
 
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
