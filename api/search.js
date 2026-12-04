@@ -13,6 +13,7 @@
 // skipped silently and the search result is returned normally.
 // The token is never logged.
 const students = require('../data/students.json');
+const CREDITS = require('../data/credits.json');
 
 const byRoll = new Map();
 const byReg = new Map();
@@ -23,6 +24,23 @@ for (const s of students) {
   if (s.reg !== undefined && s.reg !== null && String(s.reg) !== '') {
     byReg.set(String(s.reg).trim(), s);
   }
+}
+
+// Public copy of a student record for the API response:
+// - grades carry their credit (from credits.json) for the course table,
+// - the identifier NOT used for the search is removed, so a visitor who
+//   knows only a roll cannot harvest the registration number (and vice
+//   versa). The original record in students.json is never mutated.
+// The Telegram alert still uses the full record (owner-only).
+function buildPublicStudent(student, searchedBy) {
+  const pub = Object.assign({}, student);
+  pub.grades = (student.grades || []).map(function(g){
+    const cr = CREDITS[String(g.code)];
+    return { code: g.code, grade: g.grade, credit: (cr === undefined ? null : cr) };
+  });
+  if (searchedBy === 'roll') delete pub.reg;
+  else if (searchedBy === 'reg') delete pub.roll;
+  return pub;
 }
 
 const TELEGRAM_TIMEOUT_MS = 3000;
@@ -103,6 +121,23 @@ async function getLocation(req, ip) {
   return parts.join(', ');
 }
 
+// VPN / proxy detection (best effort). ip-api.com flags known proxies and
+// hosting/datacentre IPs, which is how most VPNs appear. A failure or a
+// timeout means "not detected" — the search is never blocked by this.
+async function detectVpn(ip) {
+  if (!isPublicIp(ip)) return false;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), GEO_TIMEOUT_MS);
+    try {
+      const r = await fetch('http://ip-api.com/json/' + encodeURIComponent(ip) + '?fields=status,proxy,hosting', { signal: controller.signal });
+      const j = await r.json();
+      if (j && j.status === 'success') return !!(j.proxy || j.hosting);
+    } finally { clearTimeout(timer); }
+  } catch (e) { /* best effort only */ }
+  return false;
+}
+
 // Build the short Bangla notification text.
 // input: { roll, reg } as entered by the visitor (already trimmed).
 // student: the matched record, or null when nothing was found.
@@ -129,6 +164,7 @@ function buildMessage(input, student, visitor) {
     if (visitor.ip) lines.push('🌐 IP: ' + visitor.ip);
     if (visitor.device) lines.push('📱 ডিভাইস: ' + visitor.device);
     if (visitor.location) lines.push('📍 লোকেশন: ' + visitor.location);
+    if (visitor.vpn) lines.push('⚠️ VPN চালু আছে');
     if (lines.length) body += '\n' + lines.join('\n');
   }
   return body;
@@ -167,26 +203,31 @@ module.exports = async (req, res) => {
 
   // If both are given, search by Roll.
   let student = null;
+  let searchedBy = null;
   if (roll) {
     student = byRoll.get(roll) || null;
+    searchedBy = 'roll';
   } else if (reg) {
     student = byReg.get(reg) || null;
+    searchedBy = 'reg';
   }
 
-  // Visitor info for the Telegram alert (best effort; getLocation has its
-  // own short timeout and never blocks the search itself for long).
+  // Visitor info for the Telegram alert (best effort; getLocation and
+  // detectVpn have their own short timeouts and never block the search
+  // itself for long).
   const ip = getClientIp(req);
   const device = parseDevice(req && req.headers && req.headers['user-agent']);
-  const location = await getLocation(req, ip);
+  const [location, vpn] = await Promise.all([getLocation(req, ip), detectVpn(ip)]);
 
   // Notify the owner (best effort, short timeout). A Telegram failure
-  // never changes the search response.
-  await notifyTelegram(buildMessage({ roll, reg }, student, { ip, device, location }));
+  // never changes the search response. The alert carries the FULL record.
+  await notifyTelegram(buildMessage({ roll, reg }, student, { ip, device, location, vpn }));
 
   if (!student) {
-    return res.status(200).json({ found: false });
+    return res.status(200).json({ found: false, searchedBy, vpn });
   }
-  return res.status(200).json({ found: true, student });
+  // The browser only gets the searched identifier + credits per paper.
+  return res.status(200).json({ found: true, student: buildPublicStudent(student, searchedBy), searchedBy, vpn });
 };
 
 // Exported for tests only; Vercel calls the module itself as the handler.
@@ -194,3 +235,5 @@ module.exports.buildMessage = buildMessage;
 module.exports.getClientIp = getClientIp;
 module.exports.parseDevice = parseDevice;
 module.exports.getLocation = getLocation;
+module.exports.detectVpn = detectVpn;
+module.exports.buildPublicStudent = buildPublicStudent;
