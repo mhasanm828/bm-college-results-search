@@ -352,7 +352,7 @@
       regBox = '<div class="nu-field"><div class="k">Registration No.</div><div class="reg-digits">' + digits + '</div></div>';
     }
     var idRoll = s.roll || s.reg || 'result';
-    var qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=' + encodeURIComponent('https://result.bmcollege.site/');
+    var qrUrl = '/qr-site.png';
     resultEl.innerHTML =
       '<section class="nu-sheet" id="resultCard" data-roll="' + esc(idRoll) + '">' +
         '<div class="nu-head">' +
