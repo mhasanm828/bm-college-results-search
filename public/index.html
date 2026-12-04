@@ -96,6 +96,8 @@
   .grade-fail{color:var(--red); font-weight:700}
   .fail-dot{color:var(--red); font-weight:700}
   .grade-absent{color:var(--grey); font-weight:600}
+  .paper-name{font-weight:600}
+  .paper-code{font-size:13px; color:var(--muted)}
   footer{
     text-align:center; font-size:13px; color:var(--muted); padding:0 16px 24px; line-height:1.6;
   }
@@ -177,6 +179,10 @@
     });
   }
 
+  // Paper code -> paper name (NU official BA list; BSS/BSc/BBA names not yet supplied).
+  // Codes without a name show the code only.
+  var PAPER = {"211501":"History of the Emergence of Independent Bangladesh","212301":"Introduction to Business","212303":"Principles of Marketing-I","212305":"Financial Accounting","212307":"Principles of Management","212309":"Introduction to Computer","8212351":"Principles of Marketing","8212353":"Business Environment and Sustainability","8212355":"Introduction to Business","8212357":"Business Communication (In English)","8212359":"Business Mathematics (In English)","8212361":"Microeconomics","212201":"Basic Microeconomics","212203":"Basic Macroeconomics","212205":"Basic Mathematics","212207":"Basic Statistics","8212251":"Microeconomics-I","8212253":"Macroeconomics-I","8212255":"Mathematics for Economist-I","8212257":"Statistics for Economist-I","8211051":"History and Culture of Bangladesh and Bengalis (From Ancients to 2000 AD)","8211053":"History of Bangla Language and Functional Bangla","8211055":"Bangla Poetry-1","8211057":"Bangla Novel-1","8211059":"Bangla Language and Literature","8211061":"History of Bengali Language And Practical Bengali","8211151":"English Reading Skills","8211153":"English Writing Skills","8211155":"Introduction to Poetry","8211157":"Introduction to Prose: Fiction and Non-Fiction","8211251":"Study of Al-Quran & Al-Hadith","8211253":"History of Arabic Literature (500-750) AD","8211255":"Communicative Arabic-1","8211257":"Arabic Grammar (Sarf)","8211351":"History of Sanskrit Literature","8211353":"Sanskrit Language and Grammar-1","8211355":"History of Vedic Literature","8211357":"Sanskrit Story Literature","8211551":"Introduction to History and Historiography","8211553":"History of Bengal (from earliest times to 1204)","8211555":"History of South Asia upto 1526 (Selected Topics)","8211557":"Political and Cultural History of Islam upto 1258","8211651":"History of the Muslims (570-750, Prophet Muhammad (sm), Khulafa-i-Rashidun and the Umayyads)","8211653":"History of The Muslims (750-1258, The Abbasids and the Regional Dynasties)","8211655":"History of The Muslims in Spain (711-1492)","8211657":"Pre-Islamic Arabia and Ancient Civilization","8211751":"Problems of Philosophy","8211753":"History of Western Philosophy: Ancient and Medieval","8211755":"General Ethics","8211757":"Psychology","8211761":"Muslim Philosophy","8211851":"Quranic Studies","8211853":"Introduction to Islam","8211855":"Introduction to Islamic Dawah","8211857":"Principles and History of Tafsir Literature","8213851":"Introduction to Library and Information Science","8213853":"Organization of Knowledge (Classification and Cataloguing theory)","8213855":"New Technologies and Current Trends in Information Systems","8213857":"Management of Library and Information Centre","8211571":"History of Bangladesh: Language, Culture and Identity","8211959":"Introduction to Political Science","8212059":"Introducing Sociology","8212159":"Introduction to Social Work","8212259":"Principles of Economics","8216651":"Information and Communication Technology","8216652":"Lab: Information and Communication Technology","211001":"History and Culture of Bangladesh and Bengalis (From Ancients to 2000 AD)","211003":"History of Bangla Language and Functional Bangla","211005":"Bangla Poetry-1","211007":"Bangla Novel-1","211009":"Bangla Language and Literature","211011":"History of Bengali Language And Practical Bengali","211101":"English Reading Skills","211103":"English Writing Skills","211105":"Introduction to Poetry","211107":"Introduction to Prose: Fiction and Non-Fiction","211201":"Study of Al-Quran & Al-Hadith","211203":"History of Arabic Literature (500-750) AD","211205":"Communicative Arabic-1","211207":"Arabic Grammar (Sarf)","211301":"History of Sanskrit Literature","211303":"Sanskrit Language and Grammar-1","211305":"History of Vedic Literature","211307":"Sanskrit Story Literature","211503":"Introduction to History and Historiography","211505":"History of Bengal (from earliest times to 1204)","211507":"History of South Asia upto 1526 (Selected Topics)","211509":"Political and Cultural History of Islam upto 1258","211521":"History of Bangladesh: Language, Culture and Identity","211601":"History of the Muslims (570-750, Prophet Muhammad (sm), Khulafa-i-Rashidun and the Umayyads)","211603":"History of The Muslims (750-1258, The Abbasids and the Regional Dynasties)","211605":"History of The Muslims in Spain (711-1492)","211607":"Pre-Islamic Arabia and Ancient Civilization","211701":"Problems of Philosophy","211703":"History of Western Philosophy: Ancient and Medieval","211705":"General Ethics","211707":"Psychology","211711":"Muslim Philosophy","211801":"Quranic Studies","211803":"Introduction to Islam","211805":"Introduction to Islamic Dawah","211807":"Principles and History of Tafsir Literature","211909":"Introduction to Political Science","212209":"Principles of Economics","213801":"Introduction to Library and Information Science","213803":"Organization of Knowledge (Classification and Cataloguing theory)","213805":"New Technologies and Current Trends in Information Systems","213807":"Management of Library and Information Centre","216601":"Information and Communication Technology","216602":"Lab: Information and Communication Technology","212111":"Introduction to Social Work","212109":"Introduction to Social Work","212009":"Introducing Sociology"};
+
   var SEARCH_LIMIT = 5;
   var USED_KEY = 'bmc_search_used';
   var used = 0;
@@ -237,7 +243,11 @@
       var cls = '', dot = '';
       if (grade === 'Fail') { cls = 'grade-fail'; dot = ' <span class="fail-dot">●</span>'; }
       else if (grade === 'Absent') { cls = 'grade-absent'; }
-      return '<tr><td>' + esc(g.code) + '</td><td class="' + cls + '">' + esc(grade) + dot + '</td></tr>';
+      var pname = PAPER[g.code];
+      var paperCell = pname
+        ? '<div class="paper-name">' + esc(pname) + '</div><div class="paper-code">' + esc(g.code) + '</div>'
+        : '<div class="paper-code">' + esc(g.code) + '</div>';
+      return '<tr><td>' + paperCell + '</td><td class="' + cls + '">' + esc(grade) + dot + '</td></tr>';
     }).join('');
     var rankNote = (s.rank === null || s.rank === undefined)
       ? '<p class="rank-note">মেধাক্রম শুধু সব পেপারে পাস করা পূর্ণবর্ষের শিক্ষার্থীদের দেওয়া হয়। কোনো পেপারে Fail বা Absent থাকলে মেধাক্রম দেওয়া হয় না।</p>'
@@ -260,7 +270,7 @@
         '</div>' +
         rankNote +
         '<table class="grades">' +
-          '<thead><tr><th>পেপার কোড</th><th>গ্রেড</th></tr></thead>' +
+          '<thead><tr><th>পেপার</th><th>গ্রেড</th></tr></thead>' +
           '<tbody>' + rows + '</tbody>' +
         '</table>' +
       '</section>';
