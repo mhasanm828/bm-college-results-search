@@ -75,35 +75,55 @@
   #status{font-size:15px; color:var(--muted); text-align:center; margin:4px 0 0}
   #status.loading{color:var(--navy); font-weight:600}
   #status.notfound{color:var(--red); font-weight:600}
-  /* ---- result card ---- */
-  .result-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
-  .result-head h2{font-size:20px; color:var(--navy); margin:0; line-height:1.3}
-  .badge{
-    flex:0 0 auto; font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px;
-    background:var(--grey-bg); color:var(--grey); white-space:nowrap;
+  /* ---- NU official result sheet ---- */
+  .vpn-notice{
+    display:none; background:var(--red-bg); border:1.5px solid var(--red); color:var(--red);
+    border-radius:10px; padding:12px 14px; font-size:14px; font-weight:700; text-align:center; margin-bottom:16px;
   }
-  .badge.promoted{background:var(--green-bg); color:var(--green)}
-  .badge.notpromoted{background:var(--red-bg); color:var(--red)}
-  .badge.reported{background:var(--amber-bg); color:var(--amber)}
-  .badge.withheld{background:var(--grey-bg); color:var(--grey)}
-  .kv{display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:14px}
-  .kv .item{background:#f7f9fb; border:1px solid var(--border); border-radius:8px; padding:9px 11px}
-  .kv .k{font-size:12px; color:var(--muted)}
-  .kv .v{font-size:15px; font-weight:600; word-break:break-word}
-  .kv .v.gold{color:#8a6d00}
-  .rank-note{font-size:13px; color:var(--muted); margin:10px 0 0}
-  table.grades{width:100%; border-collapse:collapse; margin-top:14px; font-size:15px}
-  table.grades th{
-    background:var(--navy); color:#fff; text-align:left; padding:9px 10px; font-size:14px;
-  }
-  table.grades th:last-child, table.grades td:last-child{text-align:center}
-  table.grades td{padding:8px 10px; border-bottom:1px solid var(--border)}
-  table.grades tr:last-child td{border-bottom:none}
+  .vpn-notice.show{display:block}
+  .nu-sheet{background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(15,42,74,.08); overflow:hidden; margin-bottom:16px}
+  .nu-head{display:flex; gap:14px; align-items:flex-start; padding:20px 18px 14px; border-bottom:2px solid #1e6fb8}
+  .nu-head img.nu-crest{width:62px; flex:0 0 auto}
+  .nu-head .nu-title{font-size:19px; font-weight:700; color:#1a3a5c; line-height:1.3}
+  .nu-head .nu-exam{font-size:13px; color:var(--muted); margin-top:2px}
+  .nu-pill{display:inline-block; margin-top:8px; font-size:11px; font-weight:700; letter-spacing:1px; color:#1e6fb8; border:1.5px solid #1e6fb8; border-radius:999px; padding:4px 12px}
+  .nu-body{padding:16px 18px 20px}
+  .nu-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .nu-grid .full{grid-column:1 / -1}
+  .nu-field{background:#f4f6f8; border-radius:8px; padding:10px 12px}
+  .nu-field .k{font-size:12px; color:var(--muted)}
+  .nu-field .v{font-size:16px; font-weight:700; word-break:break-word}
+  .reg-digits{display:flex; flex-wrap:wrap; gap:4px; margin-top:5px}
+  .reg-digits span{width:24px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; background:#fff; border:1.5px solid #9db8d2; border-radius:5px}
+  .nu-result-box{margin:16px auto 0; max-width:280px; text-align:center; background:var(--green-bg); border-radius:10px; padding:12px}
+  .nu-result-box .lbl{font-size:11px; letter-spacing:2px; color:var(--green); font-weight:700}
+  .nu-result-box .val{font-size:22px; font-weight:700; color:var(--green)}
+  .nu-result-box.notpromoted{background:var(--red-bg)}
+  .nu-result-box.notpromoted .lbl, .nu-result-box.notpromoted .val{color:var(--red)}
+  .nu-result-box.other{background:var(--grey-bg)}
+  .nu-result-box.other .lbl, .nu-result-box.other .val{color:var(--grey)}
+  .nu-gpa-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+  .nu-gpa-row .nu-field{text-align:center; background:var(--gold-soft); border:1.5px solid var(--gold)}
+  .nu-gpa-row .nu-field .v{font-size:20px; color:#8a6d00}
+  .nu-courses{margin-top:18px; font-size:16px; font-weight:700; color:#1e6fb8}
+  table.nu-grades{width:100%; border-collapse:collapse; margin-top:10px; font-size:14px}
+  table.nu-grades th{background:#dbeafe; color:#1a3a5c; padding:9px 8px; border:1px solid #b9c9dc; font-size:13px; text-align:left}
+  table.nu-grades th.num, table.nu-grades td.num{text-align:center}
+  table.nu-grades td{padding:8px; border:1px solid #dbe2e8}
+  table.nu-grades tr:nth-child(even) td{background:#f7f9fb}
   .grade-fail{color:var(--red); font-weight:700}
   .fail-dot{color:var(--red); font-weight:700}
   .grade-absent{color:var(--grey); font-weight:600}
   .paper-name{font-weight:600}
-  .paper-code{font-size:13px; color:var(--muted)}
+  .paper-code{font-size:12px; color:var(--muted)}
+  .rank-note{font-size:13px; color:var(--muted); margin:10px 0 0}
+  .nu-verify{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:18px}
+  .nu-verify img.qr{width:92px; height:92px; border:1px solid var(--border); border-radius:6px; padding:4px; background:#fff}
+  .nu-verify .sign{text-align:center; font-size:13px; line-height:1.5}
+  .nu-verify .sign b{font-size:14px}
+  .nu-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; background:#f4f6f8; border-top:1px solid var(--border); padding:12px 18px; font-size:12px; color:var(--muted); flex-wrap:wrap}
+  .nu-foot .print-btn{width:62px; height:62px; border-radius:50%; background:var(--green); color:#fff; border:none; font-size:11px; font-weight:700; cursor:pointer; line-height:1.35; flex:0 0 auto}
+  .nu-foot .print-btn:hover{background:#166b2a}
   footer{
     text-align:center; font-size:13px; color:var(--muted); padding:0 16px 24px; line-height:1.6;
   }
@@ -123,9 +143,9 @@
   .action-msg:empty{display:none}
   @media print{
     body{background:#fff}
-    header, form, #status, footer, .actions, .action-msg{display:none !important}
+    header, #searchCard, #status, footer, .actions, .action-msg, .vpn-notice{display:none !important}
     .wrap{max-width:100%; padding:0}
-    .card{box-shadow:none; border:1px solid #ccc}
+    .nu-sheet{box-shadow:none; border:1px solid #ccc}
   }
   .dev{
     margin:18px auto 0; padding-top:14px; border-top:1px solid var(--border);
@@ -150,7 +170,8 @@
 </header>
 
 <main class="wrap">
-  <section class="card">
+  <div class="vpn-notice" id="vpnNotice">⚠️ VPN চালু আছে — সঠিক তথ্যের জন্য অনুগ্রহ করে VPN বন্ধ করে আবার খুঁজুন।</div>
+  <section class="card" id="searchCard">
     <form id="searchForm" autocomplete="off">
       <div class="row2">
         <div>
@@ -270,11 +291,41 @@
     return '';
   }
 
+  function sessionParts(session){
+    var s = String(session || '');
+    var bits = s.split('/');
+    var year = bits[0] || '';
+    var type = bits[1] || '';
+    // "2024-25" -> "24-25" (NU sheet style)
+    var ybits = year.split('-');
+    var shortYear = ybits.length === 2 ? (ybits[0].slice(-2) + '-' + ybits[1]) : year;
+    var typeName = 'Regular';
+    if (/^IRR/i.test(type)) typeName = 'Irregular';
+    else if (/^IMP/i.test(type)) typeName = 'Improvement';
+    return { year: shortYear, type: typeName };
+  }
+
+  function subjectParts(subject){
+    var s = String(subject || '');
+    var m = s.match(/^(.*?)\s*\((\d+)\)\s*$/);
+    if (m) return { code: m[2], name: m[1].trim().toUpperCase() };
+    return { code: '', name: s.toUpperCase() };
+  }
+
+  function todayStr(){
+    var d = new Date();
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var dd = ('0' + d.getDate()).slice(-2);
+    return dd + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
   function renderStudent(s){
     var gpa = (s.gpa === null || s.gpa === undefined || s.gpa === '') ? '—' : Number(s.gpa).toFixed(2);
-    var rankHtml = (s.rank !== null && s.rank !== undefined)
-      ? '<span class="gold">#' + esc(s.rank) + '</span>'
-      : '—';
+    var rankHtml = (s.rank !== null && s.rank !== undefined) ? '#' + esc(s.rank) : '—';
+    var sp = sessionParts(s.session);
+    var sub = subjectParts(s.subject);
+    var bc = badgeClass(s.result);
+    var boxCls = bc === 'promoted' ? '' : (bc === 'notpromoted' ? 'notpromoted' : 'other');
     var rows = (s.grades || []).map(function(g){
       var grade = String(g.grade);
       var cls = '', dot = '';
@@ -284,42 +335,75 @@
       var paperCell = pname
         ? '<div class="paper-name">' + esc(pname) + '</div><div class="paper-code">' + esc(g.code) + '</div>'
         : '<div class="paper-code">' + esc(g.code) + '</div>';
-      return '<tr><td>' + paperCell + '</td><td class="' + cls + '">' + esc(grade) + dot + '</td></tr>';
+      var credit = (g.credit === null || g.credit === undefined || g.credit === '') ? '—' : esc(g.credit);
+      return '<tr><td class="num">' + esc(g.code) + '</td><td>' + paperCell + '</td><td class="num">' + credit + '</td><td class="num ' + cls + '">' + esc(grade) + dot + '</td></tr>';
     }).join('');
     var rankNote = (s.rank === null || s.rank === undefined)
       ? '<p class="rank-note">মেধাক্রম শুধু সব পেপারে পাস করা পূর্ণবর্ষের শিক্ষার্থীদের দেওয়া হয়। কোনো পেপারে Fail বা Absent থাকলে মেধাক্রম দেওয়া হয় না।</p>'
       : '';
+    // Only the searched identifier is present in the data (the API removes
+    // the other one), so render each identifier box only when it exists.
+    var rollBox = s.roll
+      ? '<div class="nu-field"><div class="k">Examination Roll</div><div class="v">' + esc(s.roll) + '</div></div>'
+      : '';
+    var regBox = '';
+    if (s.reg) {
+      var digits = String(s.reg).split('').map(function(d){ return '<span>' + esc(d) + '</span>'; }).join('');
+      regBox = '<div class="nu-field"><div class="k">Registration No.</div><div class="reg-digits">' + digits + '</div></div>';
+    }
+    var idRoll = s.roll || s.reg || 'result';
+    var qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=' + encodeURIComponent('https://result.bmcollege.site/');
     resultEl.innerHTML =
-      '<section class="card" id="resultCard" data-roll="' + esc(s.roll) + '">' +
-        '<div class="result-head">' +
-          '<h2>' + esc(s.name) + '</h2>' +
-          '<span class="badge ' + badgeClass(s.result) + '">' + esc(s.result) + '</span>' +
+      '<section class="nu-sheet" id="resultCard" data-roll="' + esc(idRoll) + '">' +
+        '<div class="nu-head">' +
+          '<img class="nu-crest" src="/nu-crest.png" alt="National University logo">' +
+          '<div>' +
+            '<div class="nu-title">National University, Bangladesh</div>' +
+            '<div class="nu-exam">Bachelor Degree (Honours) 1st Year Examination — 2025</div>' +
+            '<span class="nu-pill">ONLINE RESULT SHEET</span>' +
+          '</div>' +
         '</div>' +
-        '<div class="kv">' +
-          '<div class="item"><div class="k">রোল নম্বর</div><div class="v">' + esc(s.roll) + '</div></div>' +
-          '<div class="item"><div class="k">রেজিস্ট্রেশন নম্বর</div><div class="v">' + esc(s.reg) + '</div></div>' +
-          '<div class="item"><div class="k">সেশন</div><div class="v">' + esc(s.session) + '</div></div>' +
-          '<div class="item"><div class="k">বিষয়</div><div class="v">' + esc(s.subject) + '</div></div>' +
-          '<div class="item"><div class="k">কলেজ</div><div class="v">সরকারি ব্রজমোহন কলেজ, বরিশাল</div></div>' +
-          '<div class="item"><div class="k">পরীক্ষা</div><div class="v">অনার্স ১ম বর্ষ, ২০২৫</div></div>' +
-          '<div class="item"><div class="k">GPA</div><div class="v">' + esc(gpa) + '</div></div>' +
-          '<div class="item"><div class="k">মেধাক্রম</div><div class="v">' + rankHtml + '</div></div>' +
+        '<div class="nu-body">' +
+          '<div class="nu-grid">' +
+            rollBox + regBox +
+            '<div class="nu-field full"><div class="k">Name of Student</div><div class="v">' + esc(s.name) + '</div></div>' +
+            '<div class="nu-field full"><div class="k">College</div><div class="v">(1101) GOVT. B. M. COLLEGE, BARISHAL</div></div>' +
+            '<div class="nu-field"><div class="k">Session</div><div class="v">' + esc(sp.year) + '</div></div>' +
+            '<div class="nu-field"><div class="k">Student Type</div><div class="v">' + esc(sp.type) + '</div></div>' +
+            '<div class="nu-field full"><div class="k">Subject</div><div class="v">' + esc(sub.code) + (sub.code ? ' — ' : '') + esc(sub.name) + '</div></div>' +
+          '</div>' +
+          '<div class="nu-result-box ' + boxCls + '"><div class="lbl">✓ RESULT</div><div class="val">' + esc(s.result) + '</div></div>' +
+          '<div class="nu-gpa-row">' +
+            '<div class="nu-field"><div class="k">GPA</div><div class="v">' + esc(gpa) + '</div></div>' +
+            '<div class="nu-field"><div class="k">মেধাক্রম (Merit Rank)</div><div class="v">' + rankHtml + '</div></div>' +
+          '</div>' +
+          rankNote +
+          '<div class="nu-courses">▦ Honours 1st Year Course wise Result</div>' +
+          '<table class="nu-grades">' +
+            '<thead><tr><th class="num">Course Code</th><th>Title of Course</th><th class="num">Credit</th><th class="num">Letter Grade</th></tr></thead>' +
+            '<tbody>' + rows + '</tbody>' +
+          '</table>' +
+          '<div class="nu-verify">' +
+            '<img class="qr" src="' + qrUrl + '" alt="QR code" onerror="this.style.display=\'none\'">' +
+            '<div class="sign">sd/-<br><b>Controller of Examinations</b><br>NATIONAL UNIVERSITY</div>' +
+          '</div>' +
         '</div>' +
-        rankNote +
-        '<table class="grades">' +
-          '<thead><tr><th>পেপার</th><th>গ্রেড</th></tr></thead>' +
-          '<tbody>' + rows + '</tbody>' +
-        '</table>' +
-        '<div class="actions">' +
-          '<button type="button" class="action-btn pdf-btn" id="pdfBtn">📄 PDF ডাউনলোড</button>' +
-          '<button type="button" class="action-btn share-btn" id="shareBtn">🖼️ ছবি শেয়ার</button>' +
+        '<div class="nu-foot">' +
+          '<span>Generated on ' + esc(todayStr()) + ' by BM College Results</span>' +
+          '<button type="button" class="print-btn" id="printBtn">🖨<br>Print Result</button>' +
         '</div>' +
-        '<p class="action-msg" id="actionMsg"></p>' +
-      '</section>';
+      '</section>' +
+      '<div class="actions">' +
+        '<button type="button" class="action-btn pdf-btn" id="pdfBtn">📄 PDF ডাউনলোড</button>' +
+        '<button type="button" class="action-btn share-btn" id="shareBtn">🖼️ ছবি শেয়ার</button>' +
+      '</div>' +
+      '<p class="action-msg" id="actionMsg"></p>';
     var pdfBtn = document.getElementById('pdfBtn');
     if (pdfBtn) pdfBtn.addEventListener('click', downloadPdf);
     var shareBtn = document.getElementById('shareBtn');
     if (shareBtn) shareBtn.addEventListener('click', shareImage);
+    var printBtn = document.getElementById('printBtn');
+    if (printBtn) printBtn.addEventListener('click', downloadPdf);
   }
 
   /* ---- PDF download + image share for the result card ---- */
@@ -342,7 +426,15 @@
     var card = document.getElementById('resultCard');
     if (!card) throw new Error('no card');
     if (typeof html2canvas === 'undefined') throw new Error('html2canvas missing');
-    return await html2canvas(card, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    // Hide the in-sheet Print button so it does not appear in the PDF/image.
+    var printBtn = document.getElementById('printBtn');
+    var prev = printBtn ? printBtn.style.display : '';
+    if (printBtn) printBtn.style.display = 'none';
+    try {
+      return await html2canvas(card, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    } finally {
+      if (printBtn) printBtn.style.display = prev;
+    }
   }
   async function downloadPdf(){
     var btn = document.getElementById('pdfBtn');
@@ -462,6 +554,10 @@
         try { sessionStorage.setItem(USED_KEY, String(used)); } catch(e){}
         updateLimitUI();
         newCaptcha();
+
+        // VPN notice (the API flags proxy/datacentre IPs).
+        var vpnNotice = document.getElementById('vpnNotice');
+        if (vpnNotice) vpnNotice.classList.toggle('show', !!(data && data.vpn));
 
         if (data && data.found && data.student) {
           setStatus('', '');
