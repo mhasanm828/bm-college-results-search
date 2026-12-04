@@ -141,6 +141,14 @@
   .actions .action-btn:disabled{opacity:.6; cursor:not-allowed}
   .action-msg{font-size:13px; color:var(--muted); text-align:center; margin:10px 0 0}
   .action-msg:empty{display:none}
+  /* ---- wider on phones: less side padding so the sheet uses the screen ---- */
+  @media (max-width: 480px){
+    .wrap{padding:12px 8px 24px}
+    .nu-head{padding:16px 12px 12px}
+    .nu-body{padding:12px 12px 16px}
+    .nu-foot{padding:10px 12px}
+    .card{padding:16px 12px}
+  }
   @media print{
     body{background:#fff}
     header, #searchCard, #status, footer, .actions, .action-msg, .vpn-notice{display:none !important}
@@ -430,10 +438,21 @@
     var printBtn = document.getElementById('printBtn');
     var prev = printBtn ? printBtn.style.display : '';
     if (printBtn) printBtn.style.display = 'none';
+    // Render a clone at A4 width (794px @ 96dpi) so the PDF / saved image is
+    // a proper A4-proportioned document, not a narrow phone-width strip.
+    // The live card is untouched (no flicker on screen).
+    var clone = card.cloneNode(true);
+    clone.style.width = '794px';
+    clone.style.maxWidth = 'none';
+    clone.style.position = 'absolute';
+    clone.style.left = '-10000px';
+    clone.style.top = '0';
+    document.body.appendChild(clone);
     try {
-      return await html2canvas(card, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+      return await html2canvas(clone, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
     } finally {
       if (printBtn) printBtn.style.display = prev;
+      if (clone.parentNode) clone.parentNode.removeChild(clone);
     }
   }
   async function downloadPdf(){
