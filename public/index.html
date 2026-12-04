@@ -75,39 +75,86 @@
   #status{font-size:15px; color:var(--muted); text-align:center; margin:4px 0 0}
   #status.loading{color:var(--navy); font-weight:600}
   #status.notfound{color:var(--red); font-weight:600}
-  /* ---- result card ---- */
-  .result-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
-  .result-head h2{font-size:20px; color:var(--navy); margin:0; line-height:1.3}
-  .badge{
-    flex:0 0 auto; font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px;
-    background:var(--grey-bg); color:var(--grey); white-space:nowrap;
+  /* ---- NU official result sheet ---- */
+  .vpn-notice{
+    display:none; background:var(--red-bg); border:1.5px solid var(--red); color:var(--red);
+    border-radius:10px; padding:12px 14px; font-size:14px; font-weight:700; text-align:center; margin-bottom:16px;
   }
-  .badge.promoted{background:var(--green-bg); color:var(--green)}
-  .badge.notpromoted{background:var(--red-bg); color:var(--red)}
-  .badge.reported{background:var(--amber-bg); color:var(--amber)}
-  .badge.withheld{background:var(--grey-bg); color:var(--grey)}
-  .kv{display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:14px}
-  .kv .item{background:#f7f9fb; border:1px solid var(--border); border-radius:8px; padding:9px 11px}
-  .kv .k{font-size:12px; color:var(--muted)}
-  .kv .v{font-size:15px; font-weight:600; word-break:break-word}
-  .kv .v.gold{color:#8a6d00}
-  .rank-note{font-size:13px; color:var(--muted); margin:10px 0 0}
-  table.grades{width:100%; border-collapse:collapse; margin-top:14px; font-size:15px}
-  table.grades th{
-    background:var(--navy); color:#fff; text-align:left; padding:9px 10px; font-size:14px;
-  }
-  table.grades th:last-child, table.grades td:last-child{text-align:center}
-  table.grades td{padding:8px 10px; border-bottom:1px solid var(--border)}
-  table.grades tr:last-child td{border-bottom:none}
+  .vpn-notice.show{display:block}
+  .nu-sheet{background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(15,42,74,.08); overflow:hidden; margin-bottom:16px}
+  .nu-head{display:flex; gap:14px; align-items:flex-start; padding:20px 18px 14px; border-bottom:2px solid #1e6fb8}
+  .nu-head img.nu-crest{width:62px; flex:0 0 auto}
+  .nu-head .nu-title{font-size:19px; font-weight:700; color:#1a3a5c; line-height:1.3}
+  .nu-head .nu-exam{font-size:13px; color:var(--muted); margin-top:2px}
+  .nu-pill{display:inline-block; margin-top:8px; font-size:11px; font-weight:700; letter-spacing:1px; color:#1e6fb8; border:1.5px solid #1e6fb8; border-radius:999px; padding:4px 12px}
+  .nu-body{padding:16px 18px 20px}
+  .nu-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .nu-grid .full{grid-column:1 / -1}
+  .nu-field{background:#f4f6f8; border-radius:8px; padding:10px 12px}
+  .nu-field .k{font-size:12px; color:var(--muted)}
+  .nu-field .v{font-size:16px; font-weight:700; word-break:break-word}
+  .reg-digits{display:flex; flex-wrap:wrap; gap:4px; margin-top:5px}
+  .reg-digits span{width:24px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; background:#fff; border:1.5px solid #9db8d2; border-radius:5px}
+  .nu-result-box{margin:16px auto 0; max-width:280px; text-align:center; background:var(--green-bg); border-radius:10px; padding:12px}
+  .nu-result-box .lbl{font-size:11px; letter-spacing:2px; color:var(--green); font-weight:700}
+  .nu-result-box .val{font-size:22px; font-weight:700; color:var(--green)}
+  .nu-result-box.notpromoted{background:var(--red-bg)}
+  .nu-result-box.notpromoted .lbl, .nu-result-box.notpromoted .val{color:var(--red)}
+  .nu-result-box.other{background:var(--grey-bg)}
+  .nu-result-box.other .lbl, .nu-result-box.other .val{color:var(--grey)}
+  .nu-gpa-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+  .nu-gpa-row .nu-field{text-align:center; background:var(--gold-soft); border:1.5px solid var(--gold)}
+  .nu-gpa-row .nu-field .v{font-size:20px; color:#8a6d00}
+  .nu-courses{margin-top:18px; font-size:16px; font-weight:700; color:#1e6fb8}
+  table.nu-grades{width:100%; border-collapse:collapse; margin-top:10px; font-size:14px}
+  table.nu-grades th{background:#dbeafe; color:#1a3a5c; padding:9px 8px; border:1px solid #b9c9dc; font-size:13px; text-align:left}
+  table.nu-grades th.num, table.nu-grades td.num{text-align:center}
+  table.nu-grades td{padding:8px; border:1px solid #dbe2e8}
+  table.nu-grades tr:nth-child(even) td{background:#f7f9fb}
   .grade-fail{color:var(--red); font-weight:700}
   .fail-dot{color:var(--red); font-weight:700}
   .grade-absent{color:var(--grey); font-weight:600}
   .paper-name{font-weight:600}
-  .paper-code{font-size:13px; color:var(--muted)}
+  .paper-code{font-size:12px; color:var(--muted)}
+  .rank-note{font-size:13px; color:var(--muted); margin:10px 0 0}
+  .nu-verify{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:18px}
+  .nu-verify img.qr{width:92px; height:92px; border:1px solid var(--border); border-radius:6px; padding:4px; background:#fff}
+  .nu-verify .sign{text-align:center; font-size:13px; line-height:1.5}
+  .nu-verify .sign b{font-size:14px}
+  .nu-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; background:#f4f6f8; border-top:1px solid var(--border); padding:12px 18px; font-size:12px; color:var(--muted); flex-wrap:wrap}
+  .nu-foot .print-btn{width:62px; height:62px; border-radius:50%; background:var(--green); color:#fff; border:none; font-size:11px; font-weight:700; cursor:pointer; line-height:1.35; flex:0 0 auto}
+  .nu-foot .print-btn:hover{background:#166b2a}
   footer{
     text-align:center; font-size:13px; color:var(--muted); padding:0 16px 24px; line-height:1.6;
   }
   footer b{color:var(--navy)}
+  /* ---- result actions: PDF download + image share ---- */
+  .actions{display:flex; gap:10px; margin-top:18px}
+  .actions .action-btn{
+    flex:1; padding:12px 8px; font-size:15px; font-weight:700; font-family:inherit;
+    border-radius:9px; cursor:pointer; border:1.5px solid var(--navy);
+  }
+  .actions .pdf-btn{background:var(--navy); color:#fff}
+  .actions .pdf-btn:hover:not(:disabled){background:var(--navy-dark)}
+  .actions .share-btn{background:#fff; color:var(--navy)}
+  .actions .share-btn:hover:not(:disabled){background:var(--gold-soft)}
+  .actions .action-btn:disabled{opacity:.6; cursor:not-allowed}
+  .action-msg{font-size:13px; color:var(--muted); text-align:center; margin:10px 0 0}
+  .action-msg:empty{display:none}
+  /* ---- wider on phones: less side padding so the sheet uses the screen ---- */
+  @media (max-width: 480px){
+    .wrap{padding:12px 8px 24px}
+    .nu-head{padding:16px 12px 12px}
+    .nu-body{padding:12px 12px 16px}
+    .nu-foot{padding:10px 12px}
+    .card{padding:16px 12px}
+  }
+  @media print{
+    body{background:#fff}
+    header, #searchCard, #status, footer, .actions, .action-msg, .vpn-notice{display:none !important}
+    .wrap{max-width:100%; padding:0}
+    .nu-sheet{box-shadow:none; border:1px solid #ccc}
+  }
   .dev{
     margin:18px auto 0; padding-top:14px; border-top:1px solid var(--border);
     max-width:640px; text-align:center; line-height:1.6;
@@ -115,9 +162,11 @@
   .dev .dev-title{font-size:12px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
   .dev .dev-name{font-size:16px; font-weight:700; color:var(--navy); margin-top:2px}
   .dev .dev-sub{font-size:13px; color:var(--muted)}
+  .dev .dev-sub a{color:var(--navy); text-decoration:underline}
   @media (max-width:420px){
     header h1{font-size:19px}
     .row2{grid-template-columns:1fr}
+    .row2.row2-keep{grid-template-columns:1fr 1fr}
     .kv{grid-template-columns:1fr 1fr}
   }
 </style>
@@ -131,10 +180,8 @@
 </header>
 
 <main class="wrap">
-  <section class="card">
-    <h2>ফলাফল খুঁজুন</h2>
-    <p class="hint">রোল অথবা রেজিস্ট্রেশন — যেকোনো একটি নম্বর দিলেই হবে। দুটোই দিলে রোল নম্বর দিয়ে খোঁজা হবে।</p>
-
+  <div class="vpn-notice" id="vpnNotice">⚠️ VPN চালু আছে — সঠিক তথ্যের জন্য অনুগ্রহ করে VPN বন্ধ করে আবার খুঁজুন।</div>
+  <section class="card" id="searchCard">
     <form id="searchForm" autocomplete="off">
       <div class="row2">
         <div>
@@ -151,11 +198,16 @@
         </div>
       </div>
 
-      <label for="roll">রোল নম্বর (Roll)</label>
-      <input id="roll" name="roll" type="text" inputmode="numeric" placeholder="যেমন: 5057164" maxlength="20">
-
-      <label for="reg">রেজিস্ট্রেশন নম্বর (Registration) <span class="opt">— রোল না থাকলে</span></label>
-      <input id="reg" name="reg" type="text" inputmode="numeric" placeholder="যেমন: 24222043535" maxlength="20">
+      <div class="row2 row2-keep">
+        <div>
+          <label for="roll">রোল নম্বর (Roll)</label>
+          <input id="roll" name="roll" type="text" inputmode="numeric" placeholder="রোল নম্বর লিখুন" maxlength="20">
+        </div>
+        <div>
+          <label for="reg">রেজিস্ট্রেশন (Reg.)</label>
+          <input id="reg" name="reg" type="text" inputmode="numeric" placeholder="রেজিস্ট্রেশন নম্বর লিখুন" maxlength="20">
+        </div>
+      </div>
 
       <div class="captcha-box" title="সহজ যোগ — স্প্যাম ঠেকাতে">
         <span class="captcha-q" id="captchaQ">– + – = ?</span>
@@ -181,9 +233,14 @@
     <div class="dev-title">ডেভেলপার</div>
     <div class="dev-name">মো. হাসান মাহমুদ</div>
     <div class="dev-sub">বিবিএ (মার্কেটিং), সরকারি ব্রজমোহন কলেজ, বরিশাল</div>
+    <div class="dev-sub">সেশন: ২০২১-২২</div>
+    <div class="dev-sub">Web Developer &amp; Digital Marketing Specialist</div>
+    <div class="dev-sub"><a href="https://mhasanm828.vercel.app" target="_blank" rel="noopener">mhasanm828.vercel.app</a></div>
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function(){
   'use strict';
@@ -252,11 +309,41 @@
     return '';
   }
 
+  function sessionParts(session){
+    var s = String(session || '');
+    var bits = s.split('/');
+    var year = bits[0] || '';
+    var type = bits[1] || '';
+    // "2024-25" -> "24-25" (NU sheet style)
+    var ybits = year.split('-');
+    var shortYear = ybits.length === 2 ? (ybits[0].slice(-2) + '-' + ybits[1]) : year;
+    var typeName = 'Regular';
+    if (/^IRR/i.test(type)) typeName = 'Irregular';
+    else if (/^IMP/i.test(type)) typeName = 'Improvement';
+    return { year: shortYear, type: typeName };
+  }
+
+  function subjectParts(subject){
+    var s = String(subject || '');
+    var m = s.match(/^(.*?)\s*\((\d+)\)\s*$/);
+    if (m) return { code: m[2], name: m[1].trim().toUpperCase() };
+    return { code: '', name: s.toUpperCase() };
+  }
+
+  function todayStr(){
+    var d = new Date();
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var dd = ('0' + d.getDate()).slice(-2);
+    return dd + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
   function renderStudent(s){
     var gpa = (s.gpa === null || s.gpa === undefined || s.gpa === '') ? '—' : Number(s.gpa).toFixed(2);
-    var rankHtml = (s.rank !== null && s.rank !== undefined)
-      ? '<span class="gold">#' + esc(s.rank) + '</span>'
-      : '—';
+    var rankHtml = (s.rank !== null && s.rank !== undefined) ? '#' + esc(s.rank) : '—';
+    var sp = sessionParts(s.session);
+    var sub = subjectParts(s.subject);
+    var bc = badgeClass(s.result);
+    var boxCls = bc === 'promoted' ? '' : (bc === 'notpromoted' ? 'notpromoted' : 'other');
     var rows = (s.grades || []).map(function(g){
       var grade = String(g.grade);
       var cls = '', dot = '';
@@ -266,33 +353,185 @@
       var paperCell = pname
         ? '<div class="paper-name">' + esc(pname) + '</div><div class="paper-code">' + esc(g.code) + '</div>'
         : '<div class="paper-code">' + esc(g.code) + '</div>';
-      return '<tr><td>' + paperCell + '</td><td class="' + cls + '">' + esc(grade) + dot + '</td></tr>';
+      var credit = (g.credit === null || g.credit === undefined || g.credit === '') ? '—' : esc(g.credit);
+      return '<tr><td class="num">' + esc(g.code) + '</td><td>' + paperCell + '</td><td class="num">' + credit + '</td><td class="num ' + cls + '">' + esc(grade) + dot + '</td></tr>';
     }).join('');
     var rankNote = (s.rank === null || s.rank === undefined)
       ? '<p class="rank-note">মেধাক্রম শুধু সব পেপারে পাস করা পূর্ণবর্ষের শিক্ষার্থীদের দেওয়া হয়। কোনো পেপারে Fail বা Absent থাকলে মেধাক্রম দেওয়া হয় না।</p>'
       : '';
+    // Only the searched identifier is present in the data (the API removes
+    // the other one), so render each identifier box only when it exists.
+    var rollBox = s.roll
+      ? '<div class="nu-field"><div class="k">Examination Roll</div><div class="v">' + esc(s.roll) + '</div></div>'
+      : '';
+    var regBox = '';
+    if (s.reg) {
+      var digits = String(s.reg).split('').map(function(d){ return '<span>' + esc(d) + '</span>'; }).join('');
+      regBox = '<div class="nu-field"><div class="k">Registration No.</div><div class="reg-digits">' + digits + '</div></div>';
+    }
+    var idRoll = s.roll || s.reg || 'result';
+    var qrUrl = '/qr-site.png';
     resultEl.innerHTML =
-      '<section class="card">' +
-        '<div class="result-head">' +
-          '<h2>' + esc(s.name) + '</h2>' +
-          '<span class="badge ' + badgeClass(s.result) + '">' + esc(s.result) + '</span>' +
+      '<section class="nu-sheet" id="resultCard" data-roll="' + esc(idRoll) + '">' +
+        '<div class="nu-head">' +
+          '<img class="nu-crest" src="/nu-crest.png" alt="National University logo">' +
+          '<div>' +
+            '<div class="nu-title">National University, Bangladesh</div>' +
+            '<div class="nu-exam">Bachelor Degree (Honours) 1st Year Examination — 2025</div>' +
+            '<span class="nu-pill">ONLINE RESULT SHEET</span>' +
+          '</div>' +
         '</div>' +
-        '<div class="kv">' +
-          '<div class="item"><div class="k">রোল নম্বর</div><div class="v">' + esc(s.roll) + '</div></div>' +
-          '<div class="item"><div class="k">রেজিস্ট্রেশন নম্বর</div><div class="v">' + esc(s.reg) + '</div></div>' +
-          '<div class="item"><div class="k">সেশন</div><div class="v">' + esc(s.session) + '</div></div>' +
-          '<div class="item"><div class="k">বিষয়</div><div class="v">' + esc(s.subject) + '</div></div>' +
-          '<div class="item"><div class="k">কলেজ</div><div class="v">সরকারি ব্রজমোহন কলেজ, বরিশাল</div></div>' +
-          '<div class="item"><div class="k">পরীক্ষা</div><div class="v">অনার্স ১ম বর্ষ, ২০২৫</div></div>' +
-          '<div class="item"><div class="k">GPA</div><div class="v">' + esc(gpa) + '</div></div>' +
-          '<div class="item"><div class="k">মেধাক্রম</div><div class="v">' + rankHtml + '</div></div>' +
+        '<div class="nu-body">' +
+          '<div class="nu-grid">' +
+            rollBox + regBox +
+            '<div class="nu-field full"><div class="k">Name of Student</div><div class="v">' + esc(s.name) + '</div></div>' +
+            '<div class="nu-field full"><div class="k">College</div><div class="v">(1101) GOVT. B. M. COLLEGE, BARISHAL</div></div>' +
+            '<div class="nu-field"><div class="k">Session</div><div class="v">' + esc(sp.year) + '</div></div>' +
+            '<div class="nu-field"><div class="k">Student Type</div><div class="v">' + esc(sp.type) + '</div></div>' +
+            '<div class="nu-field full"><div class="k">Subject</div><div class="v">' + esc(sub.code) + (sub.code ? ' — ' : '') + esc(sub.name) + '</div></div>' +
+          '</div>' +
+          '<div class="nu-result-box ' + boxCls + '"><div class="lbl">✓ RESULT</div><div class="val">' + esc(s.result) + '</div></div>' +
+          '<div class="nu-gpa-row">' +
+            '<div class="nu-field"><div class="k">GPA</div><div class="v">' + esc(gpa) + '</div></div>' +
+            '<div class="nu-field"><div class="k">মেধাক্রম (Merit Rank)</div><div class="v">' + rankHtml + '</div></div>' +
+          '</div>' +
+          rankNote +
+          '<div class="nu-courses">▦ Honours 1st Year Course wise Result</div>' +
+          '<table class="nu-grades">' +
+            '<thead><tr><th class="num">Course Code</th><th>Title of Course</th><th class="num">Credit</th><th class="num">Letter Grade</th></tr></thead>' +
+            '<tbody>' + rows + '</tbody>' +
+          '</table>' +
+          '<div class="nu-verify">' +
+            '<img class="qr" src="' + qrUrl + '" alt="QR code" onerror="this.style.display=\'none\'">' +
+            '<div class="sign">sd/-<br><b>Controller of Examinations</b><br>NATIONAL UNIVERSITY</div>' +
+          '</div>' +
         '</div>' +
-        rankNote +
-        '<table class="grades">' +
-          '<thead><tr><th>পেপার</th><th>গ্রেড</th></tr></thead>' +
-          '<tbody>' + rows + '</tbody>' +
-        '</table>' +
-      '</section>';
+        '<div class="nu-foot">' +
+          '<span>Generated on ' + esc(todayStr()) + ' by BM College Results</span>' +
+          '<button type="button" class="print-btn" id="printBtn">🖨<br>Print Result</button>' +
+        '</div>' +
+      '</section>' +
+      '<div class="actions">' +
+        '<button type="button" class="action-btn pdf-btn" id="pdfBtn">📄 PDF ডাউনলোড</button>' +
+        '<button type="button" class="action-btn share-btn" id="shareBtn">🖼️ ছবি শেয়ার</button>' +
+      '</div>' +
+      '<p class="action-msg" id="actionMsg"></p>';
+    var pdfBtn = document.getElementById('pdfBtn');
+    if (pdfBtn) pdfBtn.addEventListener('click', downloadPdf);
+    var shareBtn = document.getElementById('shareBtn');
+    if (shareBtn) shareBtn.addEventListener('click', shareImage);
+    var printBtn = document.getElementById('printBtn');
+    if (printBtn) printBtn.addEventListener('click', downloadPdf);
+  }
+
+  /* ---- PDF download + image share for the result card ---- */
+  function currentRoll(){
+    var card = document.getElementById('resultCard');
+    return (card && card.getAttribute('data-roll')) || 'result';
+  }
+  function setActionMsg(text){
+    var m = document.getElementById('actionMsg');
+    if (m) m.textContent = text || '';
+  }
+  function downloadBlob(blob, fileName){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }
+  async function renderCardCanvas(){
+    var card = document.getElementById('resultCard');
+    if (!card) throw new Error('no card');
+    if (typeof html2canvas === 'undefined') throw new Error('html2canvas missing');
+    // Hide the in-sheet Print button so it does not appear in the PDF/image.
+    var printBtn = document.getElementById('printBtn');
+    var prev = printBtn ? printBtn.style.display : '';
+    if (printBtn) printBtn.style.display = 'none';
+    // Render a clone at A4 width (794px @ 96dpi) so the PDF / saved image is
+    // a proper A4-proportioned document, not a narrow phone-width strip.
+    // The live card is untouched (no flicker on screen).
+    var clone = card.cloneNode(true);
+    clone.style.width = '794px';
+    clone.style.maxWidth = 'none';
+    clone.style.position = 'absolute';
+    clone.style.left = '-10000px';
+    clone.style.top = '0';
+    document.body.appendChild(clone);
+    try {
+      return await html2canvas(clone, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    } finally {
+      if (printBtn) printBtn.style.display = prev;
+      if (clone.parentNode) clone.parentNode.removeChild(clone);
+    }
+  }
+  async function downloadPdf(){
+    var btn = document.getElementById('pdfBtn');
+    setActionMsg('');
+    if (typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+      // Libraries did not load — fall back to the browser print dialog (Save as PDF).
+      window.print();
+      return;
+    }
+    if (btn) btn.disabled = true;
+    setActionMsg('PDF তৈরি হচ্ছে...');
+    try {
+      var canvas = await renderCardCanvas();
+      var img = canvas.toDataURL('image/png');
+      var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+      var pageW = pdf.internal.pageSize.getWidth();
+      var pageH = pdf.internal.pageSize.getHeight();
+      var margin = 24;
+      var maxW = pageW - margin * 2;
+      var imgW = maxW;
+      var imgH = canvas.height * (imgW / canvas.width);
+      if (imgH > pageH - margin * 2) {
+        imgH = pageH - margin * 2;
+        imgW = canvas.width * (imgH / canvas.height);
+      }
+      var x = (pageW - imgW) / 2;
+      pdf.addImage(img, 'PNG', x, margin, imgW, imgH);
+      pdf.save('BM-College-Result-' + currentRoll() + '.pdf');
+      setActionMsg('');
+    } catch (e) {
+      setActionMsg('PDF তৈরি হয়নি — ব্রাউজারের প্রিন্ট থেকে Save as PDF করুন।');
+      window.print();
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  async function shareImage(){
+    var btn = document.getElementById('shareBtn');
+    setActionMsg('');
+    if (typeof html2canvas === 'undefined') {
+      setActionMsg('ছবি তৈরি করা যাচ্ছে না — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      return;
+    }
+    if (btn) btn.disabled = true;
+    setActionMsg('ছবি তৈরি হচ্ছে...');
+    try {
+      var canvas = await renderCardCanvas();
+      var fileName = 'BM-College-Result-' + currentRoll() + '.png';
+      var blob = await new Promise(function(resolve){ canvas.toBlob(resolve, 'image/png'); });
+      if (!blob) throw new Error('no blob');
+      var file = new File([blob], fileName, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'অনার্স ১ম বর্ষ পরীক্ষা ২০২৫ — ফলাফল', text: 'সরকারি ব্রজমোহন কলেজ, বরিশাল' });
+          setActionMsg('');
+        } catch (e) {
+          if (e && e.name === 'AbortError') { setActionMsg(''); }
+          else { downloadBlob(blob, fileName); setActionMsg('ছবি ডাউনলোড হয়েছে।'); }
+        }
+      } else {
+        downloadBlob(blob, fileName);
+        setActionMsg('ছবি ডাউনলোড হয়েছে।');
+      }
+    } catch (e) {
+      setActionMsg('ছবি তৈরি করা যায়নি — আবার চেষ্টা করুন।');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   function setStatus(text, kind){
@@ -344,6 +583,10 @@
         try { sessionStorage.setItem(USED_KEY, String(used)); } catch(e){}
         updateLimitUI();
         newCaptcha();
+
+        // VPN notice (the API flags proxy/datacentre IPs).
+        var vpnNotice = document.getElementById('vpnNotice');
+        if (vpnNotice) vpnNotice.classList.toggle('show', !!(data && data.vpn));
 
         if (data && data.found && data.student) {
           setStatus('', '');
