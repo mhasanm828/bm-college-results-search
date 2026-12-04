@@ -16,6 +16,18 @@
     --amber:#8a6d00; --amber-bg:#fff4cc; --grey:#5b6b7a; --grey-bg:#eef1f4;
     --bg:#f2f4f7; --card:#ffffff; --text:#1c2733; --muted:#5b6b7a; --border:#dbe2e8;
   }
+  /* dark theme — toggled by the theme button, saved in localStorage */
+  html[data-theme="dark"]{
+    --navy:#7fb0e0; --navy-dark:#9cc4ea; --gold:#d9b64a; --gold-soft:#3a3220;
+    --green:#5ec97e; --green-bg:#173a22; --red:#f08a7d; --red-bg:#471d18;
+    --amber:#e0b93c; --amber-bg:#3a2f10; --grey:#9fb0c0; --grey-bg:#232c36;
+    --bg:#10161d; --card:#18222d; --text:#e8eef4; --muted:#9fb0c0; --border:#2c3a48;
+  }
+  /* dark mode: keep the header + primary buttons deep navy (white text stays readable);
+     --navy itself stays light blue so --navy TEXT stays readable on dark cards */
+  html[data-theme="dark"] header{ background:#0f2a4a; }
+  html[data-theme="dark"] .btn{ background:#1e4a7a; }
+  html[data-theme="dark"] .btn-outline{ background:transparent; }
   *{box-sizing:border-box}
   body{
     margin:0; font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -25,12 +37,20 @@
   header{
     background:var(--navy); color:#fff; text-align:center;
     padding:26px 16px 22px; border-bottom:4px solid var(--gold);
+    position:relative;
   }
   header .logo{
-    width:76px; height:76px; border-radius:50%; background:#fff;
+    width:60px; height:60px; border-radius:50%; background:#fff;
     padding:4px; border:3px solid var(--gold); margin:0 auto 10px;
     display:block; object-fit:contain;
   }
+  /* theme toggle (top-right of the header) */
+  .theme-btn{
+    position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.6); background:rgba(255,255,255,.12); color:#fff;
+    font-size:19px; line-height:1; cursor:pointer;
+  }
+  .theme-btn:hover{background:rgba(255,255,255,.25)}
   header .college{font-size:15px; opacity:.85; margin-bottom:4px}
   header h1{font-size:22px; margin:0; line-height:1.35}
   header .sub{font-size:14px; opacity:.85; margin-top:6px}
@@ -45,7 +65,7 @@
   label .opt{font-weight:400; color:var(--muted); font-size:13px}
   input,select{
     width:100%; padding:12px 12px; font-size:16px; font-family:inherit;
-    border:1.5px solid var(--border); border-radius:8px; background:#fff; color:var(--text);
+    border:1.5px solid var(--border); border-radius:8px; background:var(--card); color:var(--text);
   }
   input:focus,select:focus{outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(15,42,74,.12)}
   .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
@@ -57,7 +77,7 @@
   .captcha-q{font-size:19px; font-weight:700; color:var(--navy); white-space:nowrap}
   .captcha-box input{flex:1; text-align:center}
   .captcha-box button{
-    flex:0 0 auto; background:#fff; border:1.5px solid var(--border); border-radius:8px;
+    flex:0 0 auto; background:var(--card); border:1.5px solid var(--border); border-radius:8px;
     font-size:18px; line-height:1; padding:9px 12px; cursor:pointer; color:var(--navy);
   }
   .btn{
@@ -76,11 +96,23 @@
   #status.loading{color:var(--navy); font-weight:600}
   #status.notfound{color:var(--red); font-weight:600}
   /* ---- NU official result sheet ---- */
+  /* ---- admin notice banner + site-off (maintenance) ---- */
+  .site-notice{
+    background:var(--amber-bg); border:1.5px solid var(--gold); color:var(--amber);
+    border-radius:10px; padding:12px 14px; font-size:14px; font-weight:600; text-align:center; margin-bottom:16px;
+  }
+  .site-off{
+    background:var(--card); border-radius:12px; padding:32px 20px; text-align:center;
+    box-shadow:0 2px 10px rgba(15,42,74,.08); margin-bottom:16px;
+  }
+  .site-off-title{font-size:19px; font-weight:700; color:var(--red)}
+  .site-off-text{font-size:14px; color:var(--muted); margin-top:8px}
   .vpn-notice{
     display:none; background:var(--red-bg); border:1.5px solid var(--red); color:var(--red);
     border-radius:10px; padding:12px 14px; font-size:14px; font-weight:700; text-align:center; margin-bottom:16px;
   }
   .vpn-notice.show{display:block}
+  .vpn-notice a{color:var(--red); font-weight:700; text-decoration:underline}
   .nu-sheet{background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(15,42,74,.08); overflow:hidden; margin-bottom:16px; position:relative}
   /* faint diagonal watermark (name + phone) — shows on screen and in PDF/image */
   .nu-watermark{
@@ -92,7 +124,7 @@
     transform:rotate(-28deg); white-space:nowrap; line-height:1.5; text-align:center;
   }
   .nu-head{display:flex; gap:14px; align-items:flex-start; padding:20px 18px 14px; border-bottom:2px solid #1e6fb8}
-  .nu-head img.nu-crest{width:62px; flex:0 0 auto}
+  .nu-head img.nu-crest{width:48px; flex:0 0 auto}
   .nu-head .nu-title{font-size:19px; font-weight:700; color:#1a3a5c; line-height:1.3}
   .nu-head .nu-exam{font-size:13px; color:var(--muted); margin-top:2px}
   .nu-pill{display:inline-block; margin-top:8px; font-size:11px; font-weight:700; letter-spacing:1px; color:#1e6fb8; border:1.5px solid #1e6fb8; border-radius:999px; padding:4px 12px}
@@ -127,7 +159,7 @@
   .paper-code{font-size:12px; color:var(--muted)}
   .rank-note{font-size:13px; color:var(--muted); margin:10px 0 0}
   .nu-verify{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:18px}
-  .nu-verify img.qr{width:92px; height:92px; border:1px solid var(--border); border-radius:6px; padding:4px; background:#fff}
+  .nu-verify img.qr{width:72px; height:72px; border:1px solid var(--border); border-radius:6px; padding:4px; background:#fff}
   .nu-verify .sign{text-align:center; font-size:13px; line-height:1.5}
   .nu-verify .sign b{font-size:14px}
   .nu-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; background:#f4f6f8; border-top:1px solid var(--border); padding:12px 18px; font-size:12px; color:var(--muted); flex-wrap:wrap}
@@ -150,6 +182,22 @@
   .actions .action-btn:disabled{opacity:.6; cursor:not-allowed}
   .action-msg{font-size:13px; color:var(--muted); text-align:center; margin:10px 0 0}
   .action-msg:empty{display:none}
+  /* ---- desktop layout (different from phone): wider, roomier, 3-column info ---- */
+  @media (min-width: 768px){
+    .wrap{max-width:780px; padding:24px 20px 36px}
+    header{padding:32px 20px 26px}
+    header h1{font-size:26px}
+    .card{padding:26px 28px}
+    .nu-head{padding:24px 28px 18px}
+    .nu-head img.nu-crest{width:56px}
+    .nu-head .nu-title{font-size:23px}
+    .nu-head .nu-exam{font-size:15px}
+    .nu-body{padding:22px 28px 28px}
+    .nu-grid{grid-template-columns:1fr 1fr 1fr}
+    .nu-grid .full{grid-column:1 / -1}
+    .nu-foot{padding:14px 28px}
+    .nu-verify img.qr{width:84px; height:84px}
+  }
   /* ---- wider on phones: less side padding so the sheet uses the screen ---- */
   @media (max-width: 480px){
     .wrap{padding:12px 8px 24px}
@@ -172,6 +220,17 @@
   .dev .dev-name{font-size:16px; font-weight:700; color:var(--navy); margin-top:2px}
   .dev .dev-sub{font-size:13px; color:var(--muted)}
   .dev .dev-sub a{color:var(--navy); text-decoration:underline}
+  /* developer contact icon buttons (WhatsApp / Email / LinkedIn) */
+  .dev-icons{display:flex; gap:12px; justify-content:center; margin-top:12px}
+  .dev-icon{
+    width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    text-decoration:none; flex:0 0 auto; box-shadow:0 2px 6px rgba(15,42,74,.18);
+  }
+  .dev-icon svg{width:22px; height:22px; display:block}
+  .dev-icon.wa{background:#25d366}
+  .dev-icon.mail{background:#0f2a4a}
+  .dev-icon.li{background:#0a66c2}
+  .dev-icon:hover{transform:translateY(-1px); box-shadow:0 4px 10px rgba(15,42,74,.25)}
   @media (max-width:420px){
     header h1{font-size:19px}
     .row2{grid-template-columns:1fr}
@@ -182,6 +241,7 @@
 </head>
 <body>
 <header>
+  <button type="button" class="theme-btn" id="themeBtn" title="থিম বদলান (আলো / অন্ধকার)" aria-label="থিম বদলান">🌙</button>
   <img class="logo" src="/bm-college-logo.png" alt="সরকারি ব্রজমোহন কলেজের লোগো">
   <div class="college">সরকারি ব্রজমোহন কলেজ, বরিশাল</div>
   <h1>অনার্স ১ম বর্ষ পরীক্ষা ২০২৫ — ফলাফল</h1>
@@ -189,7 +249,12 @@
 </header>
 
 <main class="wrap">
-  <div class="vpn-notice" id="vpnNotice">⚠️ VPN চালু আছে — সঠিক তথ্যের জন্য অনুগ্রহ করে VPN বন্ধ করে আবার খুঁজুন।</div>
+  <div class="site-notice" id="siteNotice" style="display:none"></div>
+  <div class="site-off" id="siteOff" style="display:none">
+    <div class="site-off-title">সাইটটি বর্তমানে বন্ধ আছে</div>
+    <div class="site-off-text">ফলাফল খোঁজা এখন বন্ধ আছে। পরে আবার চেষ্টা করুন।</div>
+  </div>
+  <div class="vpn-notice" id="vpnNotice">⚠️ Your VPN is connected. Please turn off VPN, then <a href="https://wa.me/8801723477809?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20VPN%20%E0%A6%9A%E0%A6%BE%E0%A6%B2%E0%A7%81%20%E0%A6%A5%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%AF%E0%A6%BC%20%E0%A6%AB%E0%A6%B2%E0%A6%BE%E0%A6%AB%E0%A6%B2%20%E0%A6%96%E0%A7%81%E0%A6%81%E0%A6%9C%E0%A6%A4%E0%A7%87%20%E0%A6%B8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A6%BE%20%E0%A6%B9%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A7%87%E0%A5%A4" target="_blank" rel="noopener">contact developer</a>.</div>
   <section class="card" id="searchCard">
     <form id="searchForm" autocomplete="off">
       <div class="row2">
@@ -245,7 +310,13 @@
     <div class="dev-sub"><a href="tel:01723477809">01723477809</a></div>
     <div class="dev-sub"><a href="mailto:s21223052045@nu.ac.bd">s21223052045@nu.ac.bd</a></div>
     <div class="dev-sub"><a href="https://www.linkedin.com/in/mhasanm828" target="_blank" rel="noopener">linkedin.com/in/mhasanm828</a></div>
+    <div class="dev-icons">
+      <a class="dev-icon wa" href="https://wa.me/8801723477809?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%87%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%95%E0%A6%BF%E0%A6%9B%E0%A7%81%20%E0%A6%9C%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%BE%E0%A6%B8%E0%A6%BE%20%E0%A6%9B%E0%A6%BF%E0%A6%B2" target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ করুন"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <a class="dev-icon mail" href="mailto:s21223052045@nu.ac.bd?subject=%E0%A6%B0%E0%A7%87%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%BE%E0%A6%B8%E0%A6%BE&amp;body=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%87%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%95%E0%A6%BF%E0%A6%9B%E0%A7%81%20%E0%A6%9C%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%BE%E0%A6%B8%E0%A6%BE%20%E0%A6%9B%E0%A6%BF%E0%A6%B2" aria-label="ইমেইল করুন"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      <a class="dev-icon li" href="https://www.linkedin.com/in/mhasanm828" target="_blank" rel="noopener" aria-label="LinkedIn প্রোফাইল"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    </div>
   </div>
+  <div style="text-align:center; margin-top:14px; font-size:12px"><a href="/admin.html" style="color:var(--muted)">Admin</a></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -285,6 +356,42 @@
   var statusEl = document.getElementById('status');
   var resultEl = document.getElementById('result');
   var captchaAnswer = null;
+
+  // ---- theme (light / dark), saved per browser ----
+  var THEME_KEY = 'bmc_theme';
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    if (themeBtn) themeBtn.textContent = (t === 'dark') ? '☀️' : '🌙';
+    try { localStorage.setItem(THEME_KEY, t); } catch(e){}
+  }
+  var savedTheme = 'light';
+  try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch(e){}
+  if (savedTheme !== 'dark' && savedTheme !== 'light') savedTheme = 'light';
+  applyTheme(savedTheme);
+  if (themeBtn) themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  // ---- site config (admin: on/off + notice) from /site-config.json ----
+  var siteOff = false;
+  function applySiteConfig(cfg){
+    if (!cfg) return;
+    var noticeEl = document.getElementById('siteNotice');
+    if (cfg.notice && String(cfg.notice).trim() && noticeEl) {
+      noticeEl.textContent = String(cfg.notice);
+      noticeEl.style.display = 'block';
+    }
+    if (cfg.enabled === false) {
+      siteOff = true;
+      var offEl = document.getElementById('siteOff');
+      if (offEl) offEl.style.display = 'block';
+      var card = document.getElementById('searchCard');
+      if (card) card.style.display = 'none';
+    }
+  }
+  fetch('/site-config.json').then(function(r){ return r.json(); }).then(applySiteConfig).catch(function(){});
 
   function newCaptcha(){
     var a = 1 + Math.floor(Math.random() * 9);
@@ -461,15 +568,23 @@
     // Render a clone at A4 width (794px @ 96dpi) so the PDF / saved image is
     // a proper A4-proportioned document, not a narrow phone-width strip.
     // The live card is untouched (no flicker on screen).
+    // Force the light theme on the clone so a dark-mode PDF stays white.
     var clone = card.cloneNode(true);
     clone.style.width = '794px';
     clone.style.maxWidth = 'none';
     clone.style.position = 'absolute';
     clone.style.left = '-10000px';
     clone.style.top = '0';
+    var lightVars = {
+      '--card':'#ffffff','--text':'#1c2733','--muted':'#5b6b7a','--border':'#dbe2e8',
+      '--navy':'#0f2a4a','--gold':'#c9a227','--gold-soft':'#f5e9c8',
+      '--green':'#1e7e34','--green-bg':'#e6f4ea','--red':'#c0392b','--red-bg':'#fdecea',
+      '--amber':'#8a6d00','--amber-bg':'#fff4cc','--grey':'#5b6b7a','--grey-bg':'#eef1f4','--bg':'#f2f4f7'
+    };
+    for (var k in lightVars) clone.style.setProperty(k, lightVars[k]);
     document.body.appendChild(clone);
     try {
-      return await html2canvas(clone, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+      return await html2canvas(clone, { scale: 1.5, backgroundColor: '#ffffff', useCORS: true });
     } finally {
       if (printBtn) printBtn.style.display = prev;
       if (clone.parentNode) clone.parentNode.removeChild(clone);
@@ -560,6 +675,10 @@
     captchaErr.textContent = '';
     formErr.textContent = '';
 
+    if (siteOff) {
+      setStatus('সাইটটি বর্তমানে বন্ধ আছে। পরে আবার চেষ্টা করুন।', 'notfound');
+      return;
+    }
     if (remaining() <= 0) { updateLimitUI(); return; }
 
     var roll = rollInput.value.trim();
