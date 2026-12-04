@@ -1,0 +1,1 @@
+{"description":"BM College Honours 1st Year 2025 results search — Vercel serverless, no framework, no dependencies","engines":{"node":">=18"},"name":"bm-college-results-search","private":true,"scripts":{"start":"node server.js","test":"node test/search.test.js"},"version":"1.0.0"}
