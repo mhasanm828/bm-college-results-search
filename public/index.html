@@ -162,9 +162,11 @@
   .dev .dev-title{font-size:12px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
   .dev .dev-name{font-size:16px; font-weight:700; color:var(--navy); margin-top:2px}
   .dev .dev-sub{font-size:13px; color:var(--muted)}
+  .dev .dev-sub a{color:var(--navy); text-decoration:underline}
   @media (max-width:420px){
     header h1{font-size:19px}
     .row2{grid-template-columns:1fr}
+    .row2.row2-keep{grid-template-columns:1fr 1fr}
     .kv{grid-template-columns:1fr 1fr}
   }
 </style>
@@ -196,11 +198,16 @@
         </div>
       </div>
 
-      <label for="roll">রোল নম্বর (Roll)</label>
-      <input id="roll" name="roll" type="text" inputmode="numeric" placeholder="রোল নম্বর লিখুন" maxlength="20">
-
-      <label for="reg">রেজিস্ট্রেশন নম্বর (Registration) <span class="opt">— রোল না থাকলে</span></label>
-      <input id="reg" name="reg" type="text" inputmode="numeric" placeholder="রেজিস্ট্রেশন নম্বর লিখুন" maxlength="20">
+      <div class="row2 row2-keep">
+        <div>
+          <label for="roll">রোল নম্বর (Roll)</label>
+          <input id="roll" name="roll" type="text" inputmode="numeric" placeholder="রোল নম্বর লিখুন" maxlength="20">
+        </div>
+        <div>
+          <label for="reg">রেজিস্ট্রেশন (Reg.)</label>
+          <input id="reg" name="reg" type="text" inputmode="numeric" placeholder="রেজিস্ট্রেশন নম্বর লিখুন" maxlength="20">
+        </div>
+      </div>
 
       <div class="captcha-box" title="সহজ যোগ — স্প্যাম ঠেকাতে">
         <span class="captcha-q" id="captchaQ">– + – = ?</span>
@@ -226,6 +233,9 @@
     <div class="dev-title">ডেভেলপার</div>
     <div class="dev-name">মো. হাসান মাহমুদ</div>
     <div class="dev-sub">বিবিএ (মার্কেটিং), সরকারি ব্রজমোহন কলেজ, বরিশাল</div>
+    <div class="dev-sub">সেশন: ২০২১-২২</div>
+    <div class="dev-sub">Web Developer &amp; Digital Marketing Specialist</div>
+    <div class="dev-sub"><a href="https://mhasanm828.vercel.app" target="_blank" rel="noopener">mhasanm828.vercel.app</a></div>
   </div>
 </footer>
 
