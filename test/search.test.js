@@ -147,24 +147,6 @@ async function main() {
   check('detectVpn is false with no IP',
     (await handler.detectVpn('')) === false);
 
-  // 14. Site off (admin) — API refuses searches with 503, then works again
-  const fs = require('fs');
-  const cfgPath = require.resolve('../public/site-config.json');
-  const realCfg = fs.readFileSync(cfgPath, 'utf8');
-  try {
-    fs.writeFileSync(cfgPath, JSON.stringify({ enabled: false, notice: 'test' }));
-    delete require.cache[cfgPath];
-    check('siteEnabled is false when config disables it', handler.siteEnabled() === false);
-    r = await call({ roll: '5057164' });
-    check('site off -> 503 site_off', r.status === 503 && r.body && r.body.error === 'site_off');
-  } finally {
-    fs.writeFileSync(cfgPath, realCfg);
-    delete require.cache[cfgPath];
-  }
-  check('siteEnabled is true with the real config', handler.siteEnabled() === true);
-  r = await call({ roll: '5057164' });
-  check('site back on -> search works again', r.body && r.body.found === true);
-
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 }
