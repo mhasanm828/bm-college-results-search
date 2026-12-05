@@ -26,18 +26,6 @@
     --amber:#8a6d00; --amber-bg:#fff4cc; --grey:#5b6b7a; --grey-bg:#eef1f4;
     --bg:#f2f4f7; --card:#ffffff; --text:#1c2733; --muted:#5b6b7a; --border:#dbe2e8;
   }
-  /* dark theme — toggled by the theme button, saved in localStorage */
-  html[data-theme="dark"]{
-    --navy:#7fb0e0; --navy-dark:#9cc4ea; --gold:#d9b64a; --gold-soft:#3a3220;
-    --green:#5ec97e; --green-bg:#173a22; --red:#f08a7d; --red-bg:#471d18;
-    --amber:#e0b93c; --amber-bg:#3a2f10; --grey:#9fb0c0; --grey-bg:#232c36;
-    --bg:#10161d; --card:#18222d; --text:#e8eef4; --muted:#9fb0c0; --border:#2c3a48;
-  }
-  /* dark mode: keep the header + primary buttons deep navy (white text stays readable);
-     --navy itself stays light blue so --navy TEXT stays readable on dark cards */
-  html[data-theme="dark"] header{ background:#0f2a4a; }
-  html[data-theme="dark"] .btn{ background:#1e4a7a; }
-  html[data-theme="dark"] .btn-outline{ background:transparent; }
   *{box-sizing:border-box}
   body{
     margin:0; font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -54,13 +42,6 @@
     padding:4px; border:3px solid var(--gold); margin:0 auto 10px;
     display:block; object-fit:contain;
   }
-  /* theme toggle (top-right of the header) */
-  .theme-btn{
-    position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%;
-    border:1.5px solid rgba(255,255,255,.6); background:rgba(255,255,255,.12); color:#fff;
-    font-size:19px; line-height:1; cursor:pointer;
-  }
-  .theme-btn:hover{background:rgba(255,255,255,.25)}
   header .college{font-size:15px; opacity:.85; margin-bottom:4px}
   header h1{font-size:22px; margin:0; line-height:1.35}
   header .sub{font-size:14px; opacity:.85; margin-top:6px}
@@ -242,7 +223,6 @@
 </head>
 <body>
 <header>
-  <button type="button" class="theme-btn" id="themeBtn" title="থিম বদলান (আলো / অন্ধকার)" aria-label="থিম বদলান">🌙</button>
   <img class="logo" src="/bm-college-logo.png" alt="সরকারি ব্রজমোহন কলেজের লোগো">
   <div class="college">সরকারি ব্রজমোহন কলেজ, বরিশাল</div>
   <h1>অনার্স ১ম বর্ষ পরীক্ষা ২০২৫ — ফলাফল</h1>
@@ -299,7 +279,7 @@
 <footer>
   ফলাফল জাতীয় বিশ্ববিদ্যালয়ের প্রকাশিত <b>অনার্স ১ম বর্ষ পরীক্ষা ২০২৫</b> এর — সরকারি ব্রজমোহন কলেজ, বরিশালের শিক্ষার্থীদের জন্য।<br>
   মেধাক্রম শুধু সব পেপারে পাস করা পূর্ণবর্ষের শিক্ষার্থীদের দেওয়া হয়েছে।<br>
-  সকল তথ্য <a href="https://result.nu.ac.bd/" target="_blank" rel="noopener">result.nu.ac.bd</a> (জাতীয় বিশ্ববিদ্যালয়) থেকে নেওয়া — এই ওয়েবসাইটটি সরকারি ব্রজমোহন কলেজের শিক্ষার্থীদের জন্য তৈরি।
+  সকল তথ্য জাতীয় বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট <a href="https://result.nu.ac.bd/" target="_blank" rel="noopener">result.nu.ac.bd</a> থেকে নেওয়া — কোনো সন্দেহ হলে সেখানে গিয়ে দেখতে পারেন। এই ওয়েবসাইটটি সরকারি ব্রজমোহন কলেজের শিক্ষার্থীদের জন্য তৈরি।
   <div class="dev">
     <div class="dev-title">ডেভেলপার</div>
     <div class="dev-name">MD HASAN MAHMUD</div>
@@ -349,23 +329,6 @@
   var statusEl = document.getElementById('status');
   var resultEl = document.getElementById('result');
   var captchaAnswer = null;
-
-  // ---- theme (light / dark), saved per browser ----
-  var THEME_KEY = 'bmc_theme';
-  var themeBtn = document.getElementById('themeBtn');
-  function applyTheme(t){
-    document.documentElement.setAttribute('data-theme', t);
-    if (themeBtn) themeBtn.textContent = (t === 'dark') ? '☀️' : '🌙';
-    try { localStorage.setItem(THEME_KEY, t); } catch(e){}
-  }
-  var savedTheme = 'light';
-  try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch(e){}
-  if (savedTheme !== 'dark' && savedTheme !== 'light') savedTheme = 'light';
-  applyTheme(savedTheme);
-  if (themeBtn) themeBtn.addEventListener('click', function(){
-    var cur = document.documentElement.getAttribute('data-theme') || 'light';
-    applyTheme(cur === 'dark' ? 'light' : 'dark');
-  });
 
   function newCaptcha(){
     var a = 1 + Math.floor(Math.random() * 9);
